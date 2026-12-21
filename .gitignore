@@ -20,3 +20,7 @@ __pycache__/
 # 运行日志与 Windows 快捷方式（含本机绝对路径）
 *.log
 *.lnk
+
+# 构建缓存与编辑器媒体元数据
+*.tsbuildinfo
+*.miora
