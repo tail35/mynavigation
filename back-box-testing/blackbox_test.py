@@ -4,7 +4,7 @@
 覆盖：认证错误码、测试账号绕过验证码、全部 CRUD 端点、排序边界、
 越权 40300、级联删除、统一响应信封、CORS 跨域放行规则、
 最后停留面板的跨设备持久化（PUT /boards/active + GET /boards 恢复）。
-测试账号：18210093282 / 2565557657@qq.com，密码 test123456。
+测试账号与密码从项目根目录 secrets.env 读取（格式见 secrets.env.example）。
 验证码发送/校验链路按要求不测。
 """
 from __future__ import annotations
@@ -18,11 +18,43 @@ from datetime import datetime
 from pathlib import Path
 
 BASE = "http://127.0.0.1:18080"
-PHONE = "18210093282"
-EMAIL = "2565557657@qq.com"
-PHONE_EMAIL = "18210093282@test.navhub.local"  # 手机号注册强制配套的测试邮箱
-PASSWORD = "test123456"
 OUT_DIR = Path(__file__).resolve().parent
+
+
+def load_secrets() -> dict[str, str]:
+    """读取根目录 secrets.env（已 gitignore），避免真实账号入库。"""
+    path = OUT_DIR.parent / "secrets.env"
+    if not path.exists():
+        raise SystemExit(f"缺少密钥文件 {path}，请参考 secrets.env.example 创建")
+    data: dict[str, str] = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        data[key.strip()] = value.strip()
+    return data
+
+
+SECRETS = load_secrets()
+PHONE = SECRETS["TEST_PHONE"]
+EMAIL = SECRETS["TEST_EMAIL"]
+PHONE_EMAIL = SECRETS["TEST_PHONE_EMAIL"]  # 手机号注册强制配套的测试邮箱
+PASSWORD = SECRETS["TEST_PASSWORD"]
+
+
+def sanitize(text: str) -> str:
+    """报告脱敏：真实账号/密码只留在 secrets.env，不写入入库的报告。"""
+    for secret, label in (
+        (PHONE, "<TEST_PHONE>"),
+        (EMAIL, "<TEST_EMAIL>"),
+        (PHONE_EMAIL, "<TEST_PHONE_EMAIL>"),
+        (PASSWORD, "<TEST_PASSWORD>"),
+    ):
+        if secret:
+            text = text.replace(secret, label)
+    return text
+
 
 results: list[dict] = []
 
@@ -115,7 +147,7 @@ def main() -> int:
     token_b = ensure_account(EMAIL)
     check("邮箱测试账号免验证码注册/登录成功", bool(token_b))
 
-    # 3b. 手机号 18210093282 免密码登录；其他账号空密码仍拒绝
+    # 3b. 手机号免密码登录（账号来自 secrets.env）；其他账号空密码仍拒绝
     status, payload = call("POST", "/api/auth/login/password", {"account": PHONE, "password": ""})
     check("手机号免密码登录成功（空密码）", status == 200 and payload.get("code") == 0 and bool(payload.get("data", {}).get("token")), str(payload)[:120])
     expect_code("邮箱空密码登录仍被拒绝", call("POST", "/api/auth/login/password", {"account": EMAIL, "password": ""}), 400, 40003)
@@ -321,14 +353,14 @@ def main() -> int:
         "",
         f"- 执行时间：{started} → {finished}",
         f"- 测试目标：{BASE}",
-        f"- 测试账号：`{PHONE}` / `{EMAIL}`，密码 `test123456`（绕过验证码，仅验证密码）",
+        "- 测试账号与密码从 secrets.env 读取；报告中已脱敏（绕过验证码，仅验证密码）",
         f"- 结果：**{passed} 通过 / {failed} 失败 / 共 {len(results)} 项**",
         "",
         "| # | 用例 | 结果 | 说明 |",
         "|---|------|------|------|",
     ]
     for i, r in enumerate(results, 1):
-        detail = r["detail"].replace("|", "\\|").replace("\n", " ")
+        detail = sanitize(r["detail"]).replace("|", "\\|").replace("\n", " ")
         report.append(f"| {i} | {r['name']} | {r['status']} | {detail} |")
     report += [
         "",
@@ -340,7 +372,7 @@ def main() -> int:
     ]
     (OUT_DIR / "blackbox-report.md").write_text("\n".join(report) + "\n", encoding="utf-8")
     (OUT_DIR / "blackbox-results.json").write_text(
-        json.dumps({"started": started, "finished": finished, "summary": {"passed": passed, "failed": failed}, "results": results}, ensure_ascii=False, indent=2),
+        json.dumps({"started": started, "finished": finished, "summary": {"passed": passed, "failed": failed}, "results": [{**r, "detail": sanitize(r["detail"])} for r in results]}, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
     print(f"\n结果: {passed} PASS / {failed} FAIL，报告已写入 back-box-testing/")

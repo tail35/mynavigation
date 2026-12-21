@@ -3,7 +3,7 @@
  * 检查：N 个分栏宽度相等、N 个分栏占满整行（无留白）、分栏数随面板变化、编辑态 add-board 不挤占分栏位。
  */
 import { chromium } from 'playwright-core';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -11,8 +11,22 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const SHOTS = resolve(HERE, 'screenshots');
 const BASE = 'http://127.0.0.1:18080';
 const CHROME = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
-const PHONE = '18210093282';
-const PASSWORD = 'test123456';
+
+function loadSecrets() {
+  const path = resolve(HERE, '..', 'secrets.env');
+  const text = readFileSync(path, 'utf8');
+  const out = {};
+  for (const line of text.split(/\r?\n/)) {
+    const s = line.trim();
+    if (!s || s.startsWith('#') || !s.includes('=')) continue;
+    const i = s.indexOf('=');
+    out[s.slice(0, i).trim()] = s.slice(i + 1).trim();
+  }
+  return out;
+}
+const SECRETS = loadSecrets();
+const PHONE = SECRETS.TEST_PHONE;
+const PASSWORD = SECRETS.TEST_PASSWORD;
 
 mkdirSync(SHOTS, { recursive: true });
 const browser = await chromium.launch({ executablePath: CHROME, headless: true, args: ['--disable-gpu', '--no-first-run'] });

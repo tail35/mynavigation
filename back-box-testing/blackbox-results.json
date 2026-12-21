@@ -1,6 +1,6 @@
 {
-  "started": "2026-12-21 14:35:34",
-  "finished": "2026-12-21 14:35:53",
+  "started": "2026-12-21 15:03:12",
+  "finished": "2026-12-21 15:03:31",
   "summary": {
     "passed": 56,
     "failed": 0
@@ -39,7 +39,7 @@
     {
       "name": "手机号免密码登录成功（空密码）",
       "status": "PASS",
-      "detail": "{'code': 0, 'message': 'ok', 'data': {'token': 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOjEsImV4cCI6MTc5ODQzOTczNiw"
+      "detail": "{'code': 0, 'message': 'ok', 'data': {'token': 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOjEsImV4cCI6MTc5ODQ0MTM5NCw"
     },
     {
       "name": "邮箱空密码登录仍被拒绝",
@@ -49,7 +49,7 @@
     {
       "name": "GET /api/auth/me 返回当前用户",
       "status": "PASS",
-      "detail": "{'code': 0, 'message': 'ok', 'data': {'user': {'id': 1, 'email': None, 'phone': '18210093282'}}}"
+      "detail": "{'code': 0, 'message': 'ok', 'data': {'user': {'id': 1, 'email': None, 'phone': '<TEST_PHONE>'}}}"
     },
     {
       "name": "邮箱注册不带手机号成功（手机号选填）",
@@ -89,7 +89,7 @@
     {
       "name": "POST /api/boards 创建面板",
       "status": "PASS",
-      "detail": "{'code': 0, 'message': 'ok', 'data': {'board': {'id': 45, 'name': '黑盒面板A-1797834934', 'position': 9}}}"
+      "detail": "{'code': 0, 'message': 'ok', 'data': {'board': {'id': 54, 'name': '黑盒面板A-1797836592', 'position': 14}}}"
     },
     {
       "name": "POST /api/boards 创建第二个面板",
@@ -99,7 +99,7 @@
     {
       "name": "GET /api/boards 一次拉全且含新面板",
       "status": "PASS",
-      "detail": "共 8 个面板"
+      "detail": "共 12 个面板"
     },
     {
       "name": "未设置最后面板时 active_board_id 为 null",
@@ -114,12 +114,12 @@
     {
       "name": "GET /api/boards 返回服务端记住的面板",
       "status": "PASS",
-      "detail": "active=48, expect=48"
+      "detail": "active=57, expect=57"
     },
     {
       "name": "换设备重新登录后恢复到记住的面板",
       "status": "PASS",
-      "detail": "active=48"
+      "detail": "active=57"
     },
     {
       "name": "设置他人面板为 active 返回 40300",
@@ -219,7 +219,7 @@
     {
       "name": "嵌套结构：面板 > 分栏 > 链接 一次返回",
       "status": "PASS",
-      "detail": "{'id': 45, 'name': '黑盒面板A-1797834934-renamed', 'position': 8, 'columns': [{'id': 56, 'name': '分栏改名-1797834934', 'position': 0, 'links': [{'id': 320, 'name': 'de"
+      "detail": "{'id': 54, 'name': '黑盒面板A-1797836592-renamed', 'position': 13, 'columns': [{'id': 59, 'name': '分栏改名-1797836592', 'position': 0, 'links': [{'id': 324, 'name': 'd"
     },
     {
       "name": "DELETE /api/links/:id 删除链接",

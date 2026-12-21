@@ -4,13 +4,14 @@
 use regex::Regex;
 use std::sync::OnceLock;
 
-/// 测试账号（用户指定）：只验证密码，绕过验证码。
-pub const TEST_PHONE: &str = "18210093282";
-pub const TEST_EMAIL: &str = "2565557657@qq.com";
+/// 以下为单测用通用假值（非真实账号），保证编译产物不含真实凭据。
+/// 真实测试账号从根目录 secrets.env 读取，见 runtime_test_* 函数。
+pub const TEST_PHONE: &str = "13800000000";
+pub const TEST_EMAIL: &str = "test@example.com";
 /// 手机号注册强制配套的测试邮箱（专用，避免与 TEST_EMAIL 唯一键冲突）。
-pub const TEST_PHONE_EMAIL: &str = "18210093282@test.navhub.local";
+pub const TEST_PHONE_EMAIL: &str = "13800000000@test.navhub.local";
 /// 测试账号初始密码（注册时写入；登录时按此校验）。
-pub const TEST_PASSWORD: &str = "test123456";
+pub const TEST_PASSWORD: &str = "Password123!";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum AccountKind {
@@ -83,21 +84,53 @@ pub fn is_valid_name(name: &str) -> bool {
 /// 测试邮箱域名后缀：该域下任意邮箱绕过验证码（供黑盒/人工测试用）。
 pub const TEST_EMAIL_DOMAIN: &str = "@test.navhub.local";
 
+/// 运行时从 secrets.env 加载的真实测试账号（由 config.rs 启动时注入环境变量）。
+/// 用 OnceLock 缓存；未配置时为空列表，生产环境默认不放行任何后门。
+fn runtime_test_accounts() -> &'static [String] {
+    static CACHE: OnceLock<Vec<String>> = OnceLock::new();
+    CACHE.get_or_init(|| {
+        ["TEST_PHONE", "TEST_EMAIL", "TEST_PHONE_EMAIL"]
+            .iter()
+            .filter_map(|key| std::env::var(key).ok())
+            .map(|v| v.trim().to_string())
+            .filter(|v| !v.is_empty())
+            .collect()
+    })
+}
+
+/// 运行时真实测试手机号（免密登录后门用）。
+fn runtime_test_phone() -> Option<&'static str> {
+    static CACHE: OnceLock<Option<String>> = OnceLock::new();
+    CACHE
+        .get_or_init(|| {
+            std::env::var("TEST_PHONE")
+                .ok()
+                .map(|v| v.trim().to_string())
+                .filter(|v| !v.is_empty())
+        })
+        .as_deref()
+}
+
 /// 是否为可绕过验证码的测试账号（邮箱维度）。
 /// 注册时验证码发往邮箱，故以 email 判断；手机号注册的配套邮箱见 TEST_PHONE_EMAIL。
-/// 另放行 `@test.navhub.local` 测试域，便于自动化测试批量造账号。
+/// 放行 `@test.navhub.local` 测试域，便于自动化测试批量造账号。
+/// 真实测试账号来自 secrets.env；编译期常量仅为单测假值。
 pub fn is_test_account(account: &str) -> bool {
     let a = account.trim();
     a == TEST_PHONE
         || a == TEST_EMAIL
         || a == TEST_PHONE_EMAIL
         || a.to_ascii_lowercase().ends_with(TEST_EMAIL_DOMAIN)
+        || runtime_test_accounts()
+            .iter()
+            .any(|v| v.eq_ignore_ascii_case(a))
 }
 
-/// 是否为免密码登录账号（用户指定：仅 TEST_PHONE）。
+/// 是否为免密码登录账号（仅测试手机号）。
 /// 注意：这是一个仅限测试账号的后门，其他账号（含测试邮箱）仍必须校验密码。
 pub fn is_passwordless_account(account: &str) -> bool {
-    account.trim() == TEST_PHONE
+    let a = account.trim();
+    a == TEST_PHONE || runtime_test_phone().is_some_and(|v| v == a)
 }
 
 /// 排序方向合法值。
@@ -128,7 +161,7 @@ mod tests {
 
     #[test]
     fn email_format_rules() {
-        assert!(is_valid_email("2565557657@qq.com"));
+        assert!(is_valid_email("user@example.com"));
         assert!(is_valid_email("  a.b+c@example.co  "));
         assert!(!is_valid_email("abc"));
         assert!(!is_valid_email("a@b"));
@@ -137,10 +170,10 @@ mod tests {
 
     #[test]
     fn phone_segment_rules() {
-        assert!(is_valid_phone("18210093282"));
+        assert!(is_valid_phone("13800000000"));
         assert!(is_valid_phone("13800138000"));
         assert!(is_valid_phone("19912345678"));
-        assert!(is_valid_phone(" 18210093282 "));
+        assert!(is_valid_phone(" 13800000000 "));
         assert!(!is_valid_phone("12345678901"));
         assert!(!is_valid_phone("12800138000"));
         assert!(!is_valid_phone("1380013800"));
@@ -176,7 +209,7 @@ mod tests {
     #[test]
     fn passwordless_account_is_phone_only() {
         assert!(is_passwordless_account(TEST_PHONE));
-        assert!(is_passwordless_account(" 18210093282 "));
+        assert!(is_passwordless_account(" 13800000000 "));
         assert!(!is_passwordless_account(TEST_EMAIL));
         assert!(!is_passwordless_account("13800138000"));
     }

@@ -53,13 +53,13 @@ describe('api client', () => {
     const fetchMock = mockFetch(200, { code: 0, message: 'ok', data: null });
     await request('/auth/login/password', {
       method: 'POST',
-      body: { account: '18210093282', password: 'test123456' },
+      body: { account: '13800000000', password: 'Password123!' },
     });
     const init = fetchMock.mock.calls[0][1] as RequestInit;
     expect(init.method).toBe('POST');
     expect(JSON.parse(init.body as string)).toEqual({
-      account: '18210093282',
-      password: 'test123456',
+      account: '13800000000',
+      password: 'Password123!',
     });
   });
 

@@ -54,8 +54,9 @@ export function AuthPage() {
     }
   };
 
-  // 指定测试手机号免密登录：密码可留空，前端不做必填校验。
-  const passwordless = account.trim() === '18210093282';
+  // 免密登录手机号由 VITE_PASSWORDLESS_PHONE 注入（来自 secrets.env，不入库）。
+  const passwordlessPhone = import.meta.env.VITE_PASSWORDLESS_PHONE || '';
+  const passwordless = passwordlessPhone !== '' && account.trim() === passwordlessPhone;
 
   const submit = async () => {
     setError('');
@@ -183,7 +184,7 @@ export function AuthPage() {
             </a>
           </div>
           <div className="test-hint">
-            测试账号：18210093282 / 2565557657@qq.com，密码 test123456<br />手机号可免密码登录；手机号注册需配套邮箱，均免验证码
+            测试账号请查看项目根目录 secrets.env（格式见 secrets.env.example）<br />手机号可免密码登录；手机号注册需配套邮箱，均免验证码
           </div>
           <div className="agree">登录即代表同意 <a>《用户协议》</a> 与 <a>《隐私政策》</a></div>
         </div>

@@ -1,10 +1,10 @@
 /**
  * 人工模拟测试：用真实 Chrome 按"人"的操作路径走完整个 MVP。
  * 每个关键步骤截图，输出 back-box-testing/manual-simulation-report.md。
- * 测试账号：18210093282 / 2565557657@qq.com，密码 test123456（免验证码）。
+ * 测试账号从项目根目录 secrets.env 读取（格式见 secrets.env.example）。
  */
 import { chromium } from 'playwright-core';
-import { mkdirSync, writeFileSync, readdirSync } from 'node:fs';
+import { mkdirSync, writeFileSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -12,8 +12,33 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const SHOTS = resolve(HERE, 'screenshots');
 const BASE = 'http://127.0.0.1:18080';
 const CHROME = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
-const PHONE = '18210093282';
-const PASSWORD = 'test123456';
+
+function loadSecrets() {
+  const path = resolve(HERE, '..', 'secrets.env');
+  let text;
+  try {
+    text = readFileSync(path, 'utf8');
+  } catch {
+    throw new Error(`缺少密钥文件 ${path}，请参考 secrets.env.example 创建`);
+  }
+  const out = {};
+  for (const line of text.split(/\r?\n/)) {
+    const s = line.trim();
+    if (!s || s.startsWith('#') || !s.includes('=')) continue;
+    const i = s.indexOf('=');
+    out[s.slice(0, i).trim()] = s.slice(i + 1).trim();
+  }
+  return out;
+}
+const SECRETS = loadSecrets();
+const PHONE = SECRETS.TEST_PHONE;
+const PASSWORD = SECRETS.TEST_PASSWORD;
+
+function sanitize(text) {
+  return String(text)
+    .replaceAll(PHONE, '<TEST_PHONE>')
+    .replaceAll(PASSWORD, '<TEST_PASSWORD>');
+}
 const STAMP = String(Date.now()).slice(-6);
 const BOARD = `人工模拟面板-${STAMP}`;
 const COLUMN = `模拟分栏-${STAMP}`;
@@ -273,13 +298,13 @@ const lines = [
   '',
   `- 执行时间：${now}`,
   `- 方式：真实 Chrome（headless）+ Playwright 驱动，按人的操作顺序点击表单与按钮`,
-  `- 测试账号：\`${PHONE}\`，密码 \`test123456\`（免验证码，仅验证密码）`,
+  '- 测试账号与密码从 secrets.env 读取；报告中已脱敏（免验证码，仅验证密码）',
   `- 结果：**${passed} 通过 / ${failed} 失败 / 共 ${results.length} 步**`,
   `- 页面控制台错误数：${consoleErrors.length}`,
   '',
   '| # | 操作步骤 | 结果 | 说明 |',
   '|---|----------|------|------|',
-  ...results.map((r, i) => `| ${i + 1} | ${r.name} | ${r.status} | ${r.detail.replace(/\|/g, '\\|')} |`),
+  ...results.map((r, i) => `| ${i + 1} | ${r.name} | ${r.status} | ${sanitize(r.detail).replace(/\|/g, '\\|')} |`),
   '',
   '## 截图产物',
   '',

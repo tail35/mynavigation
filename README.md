@@ -38,6 +38,7 @@ my-navigation/
 ├── backend/             Axum 后端；src/cors.rs 为跨域规则，测试在 backend/test/
 ├── ui/                  React 前端；单元测试在 ui/test/
 ├── back-box-testing/    黑盒 HTTP 测试、真实 Chrome 人工模拟脚本、报告与截图
+├── secrets.env.example  密钥配置模板（真实值写入 secrets.env，已被 gitignore）
 └── tmp/                 本地中间产物（已被 gitignore，不入库）
 ```
 
@@ -55,9 +56,10 @@ mysql -h <DB_HOST> -P <DB_PORT> -u <DB_USER> -p < doc/sql/001_init.sql
 # 2. 增量迁移：记住最后停留面板（db.rs 不自动迁移，需手动执行一次）
 mysql -h <DB_HOST> -P <DB_PORT> -u <DB_USER> -p < doc/sql/002_user_active_board.sql
 
-# 3. 配置环境变量
-cp backend/.env.example backend/.env      # 填写 DATABASE_URL / JWT_SECRET / SMTP 参数
-cp ui/.env.example ui/.env
+# 3. 配置密钥与环境变量（真实凭据只在 secrets.env，已 gitignore）
+cp secrets.env.example secrets.env        # 填写 DATABASE_URL / JWT_SECRET / SMTP / 测试账号
+cp backend/.env.example backend/.env      # 非敏感配置：端口、验证码策略
+cp ui/.env.example ui/.env                # 把 VITE_PASSWORDLESS_PHONE 同步为 secrets.env 的 TEST_PHONE
 
 # 4. 后端（终端 A）：http://localhost:18080
 cd backend && cargo run
@@ -79,28 +81,35 @@ cd ../backend && cargo run --release      # http://localhost:18080 直接是完�
 
 ### 测试账号
 
-| 账号 | 密码 | 说明 |
-|---|---|---|
-| `18210093282` | `test123456` | 手机号测试账号（注册需配配套邮箱 `18210093282@test.navhub.local`） |
-| `2565557657@qq.com` | `test123456` | 邮箱测试账号 |
+真实测试账号与密码统一存放在项目根目录 `secrets.env`（已 gitignore，格式见 `secrets.env.example`），**不写入代码、测试脚本或文档**。
 
-这两个账号在注册 / 登录时**只校验密码，不校验验证码**。特殊规则：`18210093282` 可**免密码登录**（账号需已存在，密码留空即可）；邮箱账号仍需密码 `test123456`。
+| 配置项 | 用途 |
+|---|---|
+| `TEST_PHONE` | 手机号测试账号，可免密码登录（账号需已存在） |
+| `TEST_EMAIL` | 邮箱测试账号 |
+| `TEST_PHONE_EMAIL` | 手机号注册强制配套的测试邮箱，避免与 `TEST_EMAIL` 唯一键冲突 |
+| `TEST_PASSWORD` | 测试账号密码 |
+
+这些账号在注册 / 登录时**只校验密码，不校验验证码**。前端免密提示由 `ui/.env` 的 `VITE_PASSWORDLESS_PHONE` 注入（本地从 `secrets.env` 的 `TEST_PHONE` 同步）。
 
 其他账号走完整邮箱验证码流程：6 位码发到注册邮箱，5 分钟有效、60 秒重发、单次使用。
 
 ### 邮箱（SMTP）配置
 
-`backend/.env` 中 `CODE_SENDER=smtp`，QQ 邮箱走 465 implicit TLS：
+`backend/.env` 中 `CODE_SENDER=smtp`，QQ 邮箱走 465 implicit TLS。服务器与端口是非敏感配置，凭据在 `secrets.env`：
 
 ```
+# backend/.env（非敏感）
 SMTP_HOST=smtp.qq.com
 SMTP_PORT=465
-SMTP_USER=<你的QQ邮箱>
+
+# secrets.env（真实凭据，已 gitignore）
+SMTP_USER=<发信邮箱>
 SMTP_PASS=<QQ邮箱授权码，非登录密码>
-SMTP_FROM=<你的QQ邮箱>
+SMTP_FROM=<发信邮箱>
 ```
 
-授权码只写 `.env`（已被 gitignore），**切勿提交真实值**。真实发信冒烟测试：
+授权码只写 `secrets.env`（已被 gitignore），**切勿提交真实值**。真实发信冒烟测试：
 `cd backend && cargo test smtp_real_send_smoke -- --ignored --nocapture`
 
 ## CORS 跨域规则
@@ -147,6 +156,7 @@ cd back-box-testing && node manual-simulation.mjs
 
 ## 安全提示
 
-- `.env` 含数据库口令、JWT 密钥、邮箱授权码，已加入 `.gitignore`；**上线前务必替换 `JWT_SECRET` 为长随机值**。
+- 真实凭据统一在 `secrets.env`（已 gitignore），由后端启动时加载；`.env` 只放非敏感配置。**上线前务必替换 `JWT_SECRET` 为长随机值**。
+- 测试账号后门从 `secrets.env` 读取，未配置时不放行；生产环境应清空 `TEST_*` 项。
 - `@test.navhub.local` 测试域绕过验证码，`CODE_SENDER=dev` 仅打印验证码——生产环境必须关闭这两项。
 - 号段正则随工信部号段调整需定期维护。

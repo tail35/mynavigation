@@ -119,11 +119,11 @@ mod tests {
 
     #[test]
     fn password_hash_and_verify() {
-        let hash = hash_password("test123456").unwrap();
-        assert_ne!(hash, "test123456");
-        assert!(verify_password(&hash, "test123456"));
+        let hash = hash_password("Password123!").unwrap();
+        assert_ne!(hash, "Password123!");
+        assert!(verify_password(&hash, "Password123!"));
         assert!(!verify_password(&hash, "wrong-password"));
-        assert!(!verify_password("not-a-hash", "test123456"));
+        assert!(!verify_password("not-a-hash", "Password123!"));
     }
 
     #[test]

@@ -24,11 +24,11 @@ fn test_account_whitelist_bypasses_code() {
 
 #[test]
 fn email_and_phone_validation_rules() {
-    assert!(is_valid_email("2565557657@qq.com"));
+    assert!(is_valid_email("user@example.com"));
     assert!(is_valid_email("  a.b@example.com  "));
     assert!(!is_valid_email("abc"));
     assert!(!is_valid_email("a@b"));
-    assert!(is_valid_phone("18210093282"));
+    assert!(is_valid_phone("13800000000"));
     assert!(is_valid_phone("19912345678"));
     assert!(!is_valid_phone("12345678901"));
     assert!(!is_valid_phone("12800138000"));

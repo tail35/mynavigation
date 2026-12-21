@@ -45,7 +45,7 @@
 ### 2.4 校验规则 `backend/src/validation.rs`
 - `phone_re = ^1[3-9]\d{9}$`：只校验 11 位、1 开头，**无号段校验**。
 - `email_re = ^[^\s@]+@[^\s@]+\.[^\s@]+$`：宽松够用。
-- 测试账号：`TEST_PHONE=18210093282`、`TEST_EMAIL=2565557657@qq.com`、`TEST_PASSWORD=test123456`；`is_passwordless_account()` 仅 TEST_PHONE 免密登录。
+- 测试账号：`TEST_PHONE` / `TEST_EMAIL` / `TEST_PASSWORD` 等真实值统一从 `secrets.env` 读取（已 gitignore）；`is_passwordless_account()` 仅 TEST_PHONE 免密登录。
 
 ### 2.5 前端 `ui/src/pages/AuthPage.tsx`
 - 注册区是两个 tab（邮箱注册 / 手机号注册）+ 单一 `account` 输入框 + 密码 + 验证码。
@@ -146,14 +146,17 @@ lettre = { version = "0.11", features = ["tokio1-rustls-tls"] }
 - 邮件体：`Message::builder().from(...).to(...).subject("NavHub 验证码").body(...)`
 - 发送：`transport.send(message).await`
 
-配置目标值（写入 `backend/.env`）：
+配置目标值（非敏感项写 `backend/.env`，凭据写 `secrets.env`）：
 ```
+# backend/.env
 CODE_SENDER=smtp
 SMTP_HOST=smtp.qq.com
 SMTP_PORT=465
-SMTP_USER=2565557657@qq.com
-SMTP_PASS=<QQ 邮箱授权码，仅写 .env>
-SMTP_FROM=2565557657@qq.com
+
+# secrets.env（已 gitignore）
+SMTP_USER=<发信邮箱>
+SMTP_PASS=<QQ 邮箱授权码，仅写 secrets.env>
+SMTP_FROM=<发信邮箱>
 ```
 
 > ⚠️ **网络前置检查**：这台机器（t.cow8.cn / 本地）出站 465/587 可能被云厂商或网络策略屏蔽。实施第一步先验证：
@@ -216,7 +219,7 @@ SMTP_FROM=2565557657@qq.com
 
 | # | 问题 | 推荐默认值 |
 |---|---|---|
-| Q1 | 手机号测试账号 `18210093282` 注册时必须带邮箱，用哪个？ | 新增专用测试邮箱 `18210093282@test.navhub.local`（合法格式、绕过不真发），与 `TEST_EMAIL` 分开，避免唯一键冲突；保留该手机号免密登录 |
+| Q1 | 手机号测试账号（真实值见 secrets.env 的 TEST_PHONE）注册时必须带邮箱，用哪个？ | 新增专用测试邮箱 `TEST_PHONE_EMAIL`（合法格式、绕过不真发），与 `TEST_EMAIL` 分开，避免唯一键冲突；保留该手机号免密登录 |
 | Q2 | DTO 是否兼容旧 `account` 字段？ | 直接切换为 email+phone（当前无外部调用方，最简） |
 | Q3 | 是否把 `users.email` 改为 NOT NULL？ | 不改表结构，应用层强校验；兼容存量 `email=NULL` 账号。若要强约束另出增量脚本+数据迁移 |
 | Q4 | 手机号校验用正则还是号段库？ | 号段正则（零依赖、最简）；要更准再换库 |

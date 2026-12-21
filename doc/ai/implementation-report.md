@@ -55,7 +55,7 @@
 | 后端单测 | `cargo test` | **通过**：src 内联 18 + integration 12 + cors 10 |
 | 前端单测 | `npm test` | **通过**：21/21 |
 | 前端构建 | `npm run build` | **通过**：tsc + vite 无错误 |
-| 真实发信 | `cargo test smtp_real_send_smoke -- --ignored` | **通过**：1.28s 发到 2565557657@qq.com |
+| 真实发信 | `cargo test smtp_real_send_smoke -- --ignored` | **通过**：1.28s 发到测试邮箱（值见 secrets.env） |
 | 黑盒 HTTP | `python blackbox_test.py` | **通过**：49/49 |
 | 人工模拟 | `node manual-simulation.mjs` | **通过**：14/14（真实 Chrome，含注册页新表单） |
 

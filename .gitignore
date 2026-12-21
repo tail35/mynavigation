@@ -1,7 +1,8 @@
-# 环境变量（含密钥，禁止提交）
+# 环境变量 / 密钥（禁止提交；真实凭据统一在根目录 secrets.env）
 .env
 backend/.env
 ui/.env
+secrets.env
 
 # Rust
 backend/target/
