@@ -1,0 +1,391 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<html>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>app</title>	
+<style>
+	.container {
+	  display: flex;
+	  justify-content: space-between;	  
+	  align-items: left; 
+	  align-items: stretch; 
+	  padding: 10px;
+	  background-color: #ffffff;
+	}
+
+	.item {
+	  /* 让 .item 成为弹性容器 */
+	  display: flex;
+	  /* 可以根据需求设置 .itemsub 的排列方式，比如垂直排列 */	  
+	  justify-content: left; /* 子元素在垂直方向居中 */
+	  align-items: left; /* 子元素在水平方向居中 */
+	  
+	  flex: 1;
+	  margin: 0 8px;
+	  padding: 5px;
+	  background-color: #4CAF50;
+	  color: white;
+	}
+
+	.itemsub {
+	  /* .itemsub 作为 .item 的弹性子元素，可以设置相关样式 */
+	  margin: 5px;
+	  padding: 0px;
+	  display: flex;
+	  flex-direction: column;
+	  background-color: #4CAF50;
+	}
+
+	.itemsub a {
+	  margin-top: 5px;
+	  color: #FFFF00;
+	  font-weight: bold;
+	  text-decoration: none;
+	  font-size: 14px;
+	}
+
+	.itemsub a:hover {
+	  color: #FFFFFF;
+	}
+</style>
+<body>
+	<div class="container">
+		<div class="item">	
+			<div class="itemsub">		
+				<a target="_blank" href="https://gemini.google.com">gemini</a>			
+				<a target="_blank" href="https://chatgpt.com">chatgpt</a>							
+				<a target="_blank" href="https://copilot.microsoft.com">MicroCopilot</a>
+				<a target="_blank" href="https://github.com/copilot">GithubCopilot</a>
+				<a target="_blank" href="https://grok.com">Grok</a>
+				<a target="_blank" href="https://meta.ai">MetaAi</a>
+				<a target="_blank" href="https://x.ai">x.ai</a>
+				<a target="_blank" href="https://www.doubao.com">doubao</a>																
+				<a target="_blank" href="https://chat.deepseek.com">deepseekchat</a>
+				<a target="_blank" href="https://www.qianwen.com">阿里千问</a>
+				<a target="_blank" href="https://chatglm.cn">智谱chatglm</a>
+				<a target="_blank" href="https://aistudio.tencent.com">腾讯混元</a>				
+				<a target="_blank" href="https://chat.sensetime.com">商汤商量</a>
+				<a target="_blank" href="https://app.agnes-ai.com">agnes-chat</a>
+				<a target="_blank" href="https://agent.minimaxi.com">minimax</a>
+				<a target="_blank" href="https://aistudio.xiaomimimo.com/#/c">mimo-chat</a>
+				<a target="_blank" href="https://yuanbao.tencent.com">腾讯元宝</a>
+				<a target="_blank" href="https://yiyan.baidu.com">文心一言</a>
+				<a target="_blank" href="https://www.kimi.com">kimi</a>
+				<a target="_blank" href="https://xinghuo.xfyun.cn/desk">讯飞星火</a>
+				<a target="_blank" href="https://ying.baichuan-ai.com/chat">百小应医</a>
+				
+				<a target="_blank" href="https://openai.com">openai-com</a>	
+				<a target="_blank" href="https://www.bigmodel.cn">智谱bigmodel</a>
+				<a target="_blank" href="https://minimaxi.com">minimax-com</a>
+				<a target="_blank" href="https://agnes-ai.com/">agnes-com</a>
+				<a target="_blank" href="https://deepseek.com">deepseek-com</a>
+				<a target="_blank" href="https://mimo.xiaomi.com">mimo-com</a>
+				<a target="_blank" href="https://github.com/BigPizzaV3/CodexPlusPlus">CodexPlusPlus</a>
+			</div>
+			<div class="itemsub">
+				<a target="_blank" href="">--ide--</a>
+				<a target="_blank" href="https://cursor.com/">cursor</a>
+				<a target="_blank" href="https://antigravity.google">antigravity</a>
+				<a target="_blank" href="https://aistudio.google.com">aistudiogoogle</a>
+				<a target="_blank" href="https://www.trae.ai">trae</a>
+				<a target="_blank" href="https://www.trae.cn/">traecn</a>
+				<a target="_blank" href="https://copilot.tencent.com">codebuddy</a>
+				<a target="_blank" href="https://windsurf.com">windsurf</a>
+				<a target="_blank" href="https://zed.dev">zed</a>				
+				<a target="_blank" href="https://kiro.dev/">KiroAmazon</a>
+				<a target="_blank" href="https://www.augmentcode.com/product">augmentcode</a>
+				<a target="_blank" href="https://comate.baidu.com/zh/download">comate</a>
+				<a target="_blank" href="https://qoder.com">qorder</a>
+				<a target="_blank" href="https://replit.com">replitWebAi</a>
+				<a target="_blank" href="https://opencode.ai">opencodeOpen</a>
+				<a target="_blank" href="https://voideditor.com">voideditorOpen</a>
+				<a target="_blank" href="https://www.trypear.ai">trypearOpen</a>				
+				<a target="_blank" href="https://www.llama.com">llama_model</a>
+				<a target="_blank" href="https://ollama.com">ollama_model</a>
+				<a target="_blank" href="https://www.modelscope.cn">modelscope_model</a>
+				<a target="_blank" href="https://ai.gitee.com">gitee_model</a>
+				<a target="_blank" href="https://openxlab.org.cn">openxlab_model</a>
+				<a target="_blank" href="https://openi.pcl.ac.cn">openi_model</a>
+				<a target="_blank" href="https://xihe.mindspore.cn">mindspore_model</a>
+				<a target="_blank" href="https://wisemodel.cn">wisemodel_model</a>				
+				<a target="_blank" href="https://huggingface.co">huggingface_model</a>
+				<a target="_blank" href="https://www.sglang.io">sglang</a>
+				<a target="_blank" href="https://vllm.ai">vllm</a>
+				<a target="_blank" href="https://inference.readthedocs.io/zh-cn/latest/index.html">xinference</a>
+				<a target="_blank" href="https://developer.nvidia.com/tensorrt-llm">tensorrt-llm</a>
+				<a target="_blank" href="https://modelscope.ai">modelscope.ai</a>
+				<a target="_blank" href="https://modelscope.cn">modelscope.cn</a>
+			</div>
+			<div class="itemsub">
+				<a target="_blank" href="">--agent--</a>
+				<a target="_blank" href="https://copilot.tencent.com">workbuddy</a>
+				<a target="_blank" href="https://ima.qq.com">ima.copilot</a>
+				<a target="_blank" href="https://qclaw.qq.com/">qclaw</a>				
+				<a target="_blank" href="https://openclaw.ai/">openclaw</a>
+				<a target="_blank" href="https://hermesagent.org.cn/">hermesagent-cn</a>
+				<a target="_blank" href="https://hermes-agent.nousresearch.com/">hermesagent-com</a>				
+				<a target="_blank" href="https://hello-claw.com/cn/adopt/chapter0/">helloclaw</a>
+				<a target="_blank" href="https://copaw.agentscope.io/">alicopaw</a>
+				<a target="_blank" href="https://manus.im">manus</a>
+				<a target="_blank" href="https://www.tiangong.cn">天工agent</a>	
+				<a target="_blank" href="https://www.cherry-ai.com/download">cherrystudio</a>				
+				<a target="_blank" href="https://runwayml.com/">runway</a>
+				<a target="_blank" href="https://pika.art">pika</a>
+				<a target="_blank" href="https://jimeng.jianying.com">即梦</a>
+				<a target="_blank" href="https://Fliki.ai">Fliki</a>
+				<a target="_blank" href="https://pixverse.ai">pixverse</a>
+				<a target="_blank" href="https://InVideo.ai">InVideo</a>
+				<a target="_blank" href="https://suno.com">suno</a>
+				<a target="_blank" href="https://www.napkin.ai/">napkinPPT</a>
+				<a target="_blank" href="https://gamma.app">gamma图表</a>				
+				<a target="_blank" href="https://clawhub.ai">clawhub</a>
+				<a target="_blank" href="https://skillsmp.com/zh">skillsmp</a>
+				<a target="_blank" href="https://skillhub.tencent.com">tcskillhub</a>
+				<a target="_blank" href="https://mirror-cn.clawhub.com">火山skill</a>
+				<a target="_blank" href="https://skills.sh">skills.sh</a>
+				<a target="_blank" href="https://mcpmarket.com">mcpmarket</a>				
+				<a target="_blank" href="https://openi.cn">百度skill</a>
+				<a target="_blank" href="https://hub.cocoloop.cn">cocoloop</a>
+				<a target="_blank" href="https://skills.moxun.cn">陌讯Skills</a>
+				<a target="_blank" href="https://www.skill-cn.com">Skill-CN</a>
+				<a target="_blank" href="https://ai.skillatlas.cn">skillatlas</a>				
+			</div>
+		</div>
+		<div class="item">		
+			<div class="itemsub">				
+				<a target="_blank" href="http://gitea.cow8.cn:3090">gitea</a>
+				<a target="_blank" href="http://mygit.cow8.cn:3080">mygit</a>
+				<a target="_blank" href="https://go.dev">go.dev</a>
+				<a target="_blank" href="https://go.dev/ref/spec">gospec</a>
+				
+				<a target="_blank" href="https://www.rust-lang.org/zh-CN">rustLang</a>
+				<a target="_blank" href="https://doc.rust-lang.org/book">rustBook</a>
+				<a target="_blank" href="https://doc.rust-lang.org/std/index.html">stdLibrary</a>
+				<a target="_blank" href="https://www.rust-lang.org/zh-CN/learn">rustLearn</a>
+				<a target="_blank" href="https://crates.io">rustCrates</a>
+				<a target="_blank" href="https://docs.slint.dev/latest/docs/slint">slintDoc</a>
+				<a target="_blank" href="https://docs.slint.dev/latest/docs/rust/slint">slintCrate</a>
+				<a target="_blank" href="https://mvnrepository.com">mvnrepository </a>
+				<a target="_blank" href="https://central.sonatype.com">mavenSonatype</a>
+				<a target="_blank" href="https://github.com/pedroSG94/RootEncoder">rtmpEncoder</a>
+				<a target="_blank" href="https://github.com/begeekmyfriend/yasea">rtmpYasea</a>
+				<a target="_blank" href="https://github.com/anyrtcIO-Community/anyRTC-RTMP-OpenSource">anyRTCRTMP</a>
+				<a target="_blank" href="https://docs.obsproject.com">obsDoc</a>
+				<a target="_blank" href="https://jdk.java.net/java-se-ri/17-MR1">openjdk17</a>
+				<a target="_blank" href="https://adoptium.net/zh-CN/temurin/releases">JdkAdoptium</a>
+			</div>
+			<div class="itemsub">
+				<a target="_blank" href="https://www.pagespy.org">pagespy</a>
+				<a target="_blank" href="https://docs.vulkan.net.cn/tutorial/latest/02_Development_environment.html">Vulkan</a>
+				<a target="_blank" href="https://github.com/obsproject/obs-studio">obsGithub</a>
+				<a target="_blank" href="https://download.qt.io/official_releases/online_installers">qtnewinstaller</a>
+				<a target="_blank" href="https://download.qt.io/archive/qt/">qtOldVersion</a>
+				<a target="_blank" href="https://github.com/streamlabs/obs-studio-node">streamlabsNode</a>
+				<a target="_blank" href="https://github.com/streamlabs/obs-studio">streamlabObs</a>
+				<a target="_blank" href="https://www.runoob.com/w3cnote/es6-tutorial.html">es6菜鸟</a>
+				<a target="_blank" href="https://www.runoob.com/java/java-tutorial.html">java菜鸟</a>
+				<a target="_blank" href="https://www.runoob.com/go/go-tutorial.html">go菜鸟</a>
+				<a target="_blank" href="https://www.runoob.com/rust/rust-tutorial.html">rust菜鸟</a>
+				<a target="_blank" href="https://www.runoob.com/nodejs/nodejs-tutorial.html">nodejs菜鸟</a>
+				<a target="_blank" href="https://www.runoob.com/python3/python3-tutorial.html">python菜鸟</a>				
+				<a target="_blank" href="https://www.npmjs.com/">npmjs</a>
+				<a target="_blank" href="https://vuejs.org/guide/introduction.html">vueEn</a>
+				<a target="_blank" href="https://cn.vuejs.org/">vueCn</a>
+				<a target="_blank" href="https://cn.vitejs.dev/guide/build">vite</a>
+				<a target="_blank" href="https://cli.vuejs.org/zh/guide/deployment.html">vueCli</a>
+				<a target="_blank" href="https://www.typescriptlang.org/zh/docs/">typescript</a>
+				<a target="_blank" href="https://ecma-international.org/publications-and-standards/standards/ecma-262/">ecmascript</a>
+				<a target="_blank" href="https://cn.electron-vite.org/">electron-vite</a>
+			</div>
+			<div class="itemsub">
+				<a target="_blank" href="https://github.com/FFmpeg/FFmpeg.git">ffmpeggit</a>
+				<a target="_blank" href="https://ffmpeg.org/download.html">ffmpegD</a>
+				<a target="_blank" href="https://www.gyan.dev/ffmpeg/builds/#release-builds">ffmpeg-msvc</a>
+				<a target="_blank" href="https://tauri.app/zh-cn/">tauri2.0</a>
+				<a target="_blank" href="https://vcpkg.io/en/packages?query=">vcpkgio</a>
+				<a target="_blank" href="https://docs.taro.zone/docs/vue-overall">taroVue</a>
+				<a target="_blank" href="https://mermaid.live">mermaid</a>
+				<a target="_blank" href="https://mermaid.js.org/syntax/sequenceDiagram.html">mdsequence</a>
+				<a target="_blank" href="https://github.com/video-dev/hls.js">hls.js</a>
+				<a target="_blank" href="https://github.com/Bilibili/flv.js">flv.js</a>
+				<a target="_blank" href="https://github.com/xqq/mpegts.js">mpegts.js</a>
+				<a target="_blank" href="https://xqq.im/mpegts.js/demo">mpegtsdemo</a>
+				<a target="_blank" href="https://www.jsdelivr.com">jsdelivr</a>
+				<a target="_blank" href="https://esm.sh">esm.sh</a>
+				<a target="_blank" href="https://mediasoup.org">mediasoup</a>
+				<a target="_blank" href="https://livekit.com">livekit</a>				
+				<a target="_blank" href="https://unpkg.com">unpkg</a>
+				<a target="_blank" href="https://github.com/BigPizzaV3/CodexPlusPlus/releases">CodexPlusPlus</a>
+			</div>
+			<div class="itemsub">
+				<a target="_blank" href="">--ai--</a>
+				<a target="_blank" href="https://pytorch.org">pytorch</a>
+				<a target="_blank" href="https://huggingface.co/">huggingface</a>
+				<a target="_blank" href="https://autodl.com">autodl</a>
+			</div>
+		</div>
+		<div class="item">
+			<div class="itemsub">			
+				<a target="_blank" href="https://cloud.tencent.com/document/product/881/30820">h5TCPlayerDoc</a>
+				<a target="_blank" href="https://www.npmjs.com/package/tcplayer.js">h5TCPlayerNpmDoc</a>				
+				<a target="_blank" href="https://console.cloud.tencent.com/vcube">vcubeKey</a>
+				<a target="_blank" href="https://console.cloud.tencent.com/live/license">livesdkKey</a>
+				<a target="_blank" href="https://liteav.sdk.qcloud.com/doc/api/zh-cn/group__V2TXLiveCode__android.html">anLiteAVSDKDoc</a>
+				<a target="_blank" href="https://liteav.sdk.qcloud.com/doc/api/zh-cn/group__V2TXLiveCode__ios.html">iosLiteAVSDKDoc</a>
+				<a target="_blank" href="https://cloud.tencent.com/document/product/881/20212">iosLiteAVSDKHow</a>
+				<a target="_blank" href="https://cloud.tencent.com/document/product/454/56592">pushsdkHow</a>
+				<a target="_blank" href="https://cloud.tencent.com/document/product/454/84369">pushapiDoc</a>			
+				<a target="_blank" href="https://cloud.tencent.com/document/product/862/36180">腾讯转码价格</a>		
+				<a target="_blank" href="https://mp.weixin.qq.com">微信公众平台</a>
+				<a target="_blank" href="https://developers.weixin.qq.com/miniprogram/dev/framework">小程序开发指南</a>
+				<a target="_blank" href="https://webrtc-demo.myqcloud.com/pull-sdk/index.html">腾讯webrtc播放器</a>
+				<a target="_blank" href="https://console.cloud.tencent.com/live/streammanage">腾讯云直播后台</a>
+				<a target="_blank" href="https://cloud.tencent.com/document/product/267/32735?from=console_top_search">腾讯防盗链</a>
+				
+			</div>
+			<div class="itemsub">
+				<a target="_blank" href="https://console.wangsu.com">网宿直播后台</a>
+				<a target="_blank" href="http://webrtc-demo.8686c.com/wsplayer/play.html">网宿webrtc播放器</a>
+				<a target="_blank" href="https://www.wangsu.com/document/livestream/171">网宿防盗链</a>
+				<a target="_blank" href="https://dms.aliyun.com">dms wm live cener</a>				
+				<a target="_blank" href="https://oss.console.aliyun.com/services/tools">alioss</a>
+				<a target="_blank" href="https://www.volcengine.com/docs/6469/102065?lang=zh">webrtc白皮书</a>
+				<a target="_blank" href="https://github.com/awslabs/amazon-kinesis-video-streams-webrtc-sdk-c">akvs-webrtc</a>				
+				
+			</div>
+			<div class="itemsub">
+				<a target="_blank" href="https://zlxlqmxdqa.feishu.cn/docx/TNkgdtvHBo8SCSxs3GXcJIQyn8b">软件系统部作业流程指南</a>
+				<a target="_blank" href="https://zlxlqmxdqa.feishu.cn/docx/RqeHdBkbDoKEcbxAzYXcXsQNnUh">代码仓库管理</a>
+				<a target="_blank" href="https://oa.feishu.cn/report/record/entry">日报</a>
+				<a target="_blank" href="https://zlxlqmxdqa.feishu.cn/wiki/CxaCw4h3pi15Z9kMETOcLDOAn1b?sheet=hmXHzf">周报</a>
+				<a target="_blank" href="oa.imilab.com:18080">oa首页->工时填报</a>
+				<a target="_blank" href="https://codeup.aliyun.com/imilab/aidlk/aidlk_media/aidlk_rtc_app">codeup-aidlk_rtc_app</a>
+				<a target="_blank" href="https://zlxlqmxdqa.feishu.cn/wiki/FnxKwwuv1iPECmkPelXcotnan4e">新员工入职180天培养计划</a>
+				<a target="_blank" href="https://47.100.66.11:8890/login">h5-webrtc-lj</a>
+				<a target="_blank" href="http://localhost:5173">h5-webrtc-my</a>
+				<a target="_blank" href="https://zlxlqmxdqa.feishu.cn/docx/FyjWdNrFlovXVJx71y9c8bJYnsg">AI服务架构设计</a>	
+				<a target="_blank" href="https://zlxlqmxdqa.feishu.cn/docx/VrKndLKqTonWxOxE4XEcYMo9nae">日志打点设计</a>
+				<a target="_blank" href="https://zlxlqmxdqa.feishu.cn/docx/Cr26dVq59ohiaUxo3cJcLMXnnXf">埋点点数据</a>
+				<a target="_blank" href="https://zlxlqmxdqa.feishu.cn/wiki/HlUZwiaYhi6ujpkD5RccrqLJnmh">【HMI904】板端相关使用文档</a>				
+				<a target="_blank" href="https://zlxlqmxdqa.feishu.cn/wiki/USNwwZHURiyeLLk6mv0cVZiIn5c?sheet=0VRhzT">自由平台四元组mac信息</a>				
+				<a target="_blank" href="https://zlxlqmxdqa.feishu.cn/docx/EvgZd1OIvoY2qgxaXnQcR8nynGg">4GAOV产测开发-coturn-mqtt服务器</a>				
+				<a target="_blank" href="https://github.com/skywind3000/kcp">kcp传输</a>
+				<a target="_blank" href="https://zlxlqmxdqa.feishu.cn/drive/folder/WvxpfypoYlzxdQd8qoSczU2enOg?fromShareWithMeNew=1">app文档</a>
+				<a target="_blank" href="https://zlxlqmxdqa.feishu.cn/docx/Kb71dq3sdoFa8txhAKmc86nfnof">App端直播全流程数据埋点集成方案</a>
+				<a target="_blank" href="https://zlxlqmxdqa.feishu.cn/docx/IkULdh7AHolFMdxaOK2cqOrjnCc">直播全流程数据埋点及看板方案</a>
+				<a target="_blank" href="https://zlxlqmxdqa.feishu.cn/wiki/MgMTwYsjAi9IyMkuIYccrbFCnwg">RTC SDK集成&开发说明</a>
+				<a target="_blank" href="https://zlxlqmxdqa.feishu.cn/docx/AshIdjyrVowN55xnEABcijQ0nh4">信令消息格式定义</a>
+				<a target="_blank" href="https://zlxlqmxdqa.feishu.cn/docx/HOQYds5DnoipVwxvSDlcLIxMn2e">AIDLK 新老兼容性梳理：SDK、固件与云端</a>
+				
+				
+				<a target="_blank" href="https://docs.bekencorp.com/arminodoc/bk_avdk_smp/ap_doc/bk7258/zh_CN/v3.1.1/developer-guide/debug_trace/index.html?highlight=memshow">BK7258ap调试cmd</a>				
+				<a target="_blank" href="https://opentelemetry.io/zh/">opentelemetry</a>
+				<a target="_blank" href="https://ent.webitz.net/#/register">webitz-vpn</a>
+				<a target="_blank" href="https://www.pgyer.com/imilab-ios">cam180-ios</a>
+				<a target="_blank" href="https://www.pgyer.com/EvjTeCgP">imilab life-ios</a>
+				<a target="_blank" href="https://www.pgyer.com/cam-android-m">cam180-android</a>
+				<a target="_blank" href="https://zlxlqmxdqa.feishu.cn/wiki/XrnKwml90i49ZUkujvLcEc6onSg?sheet=O2isJ2">jeton-app</a>
+			</div>
+		</div>
+	</div>
+	<div class="container">
+		<div class="item">
+			<div class="itemsub">
+				<a target="_blank" href="https://www.json.cn">json.cn</a>
+				<a target="_blank" href="https://cloudconvert.com">pngToIcon</a>
+				<a target="_blank" href="https://www.ilovepdf.com">ilovepdf</a>
+				<a target="_blank" href="https://www.photopea.com">photopea</a>
+				<a target="_blank" href="https://openvpn.net/connect-docs/connect-for-windows.html">openvpn</a>
+				<a target="_blank" href="https://github.com/hiroi-sora/Umi-OCR/releases">umi-ocr</a>
+				<a target="_blank" href="https://cli.im/text/other">qrcode</a>
+				<a target="_blank" href="https://www.hwinfo.com/download/">hardwareInfo</a>
+				<a target="_blank" href="https://github.com/mltframework/shotcut/releases">shortcut</a>
+				<a target="_blank" href="https://github.com/zbezj/HEU_KMS_Activator/tags">officeActivator</a>				
+				<a target="_blank" href="https://github.com/valinet/ExplorerPatcher/releases">ExplorerPatcher</a>
+			</div>
+			<div class="itemsub">
+				<a target="_blank" href="https://filehelper.weixin.qq.com">filehelper</a>
+				<a target="_blank" href="https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/download/?spm=5176.28103460.0.0.96a02988gJSCEO">cloudflare</a>
+				
+				<a target="_blank" href="https://www.sqlite.org/download.html">sqlitedownload</a>
+				<a target="_blank" href="https://jrsoftware.org/isinfo.php">innosetup</a>
+				<a target="_blank" href="https://earth.google.com/web/search/%e6%a0%bc%e9%99%b5%e5%85%b0%e5%b2%9b/@66.48590647,14.00923186,-124.46479965a,5982396.30469859d,35y,53.14577485h,0t,0r/data=CiwiJgokCZDqAGBXYUJAEeggEKy6Ej9AGVF-z8p4zU9AIVc9hlyAl2TAQgIIAToDCgEwQgIIAEoNCP___________wEQAA?authuser=0">googlearth</a>
+				<a target="_blank" href="https://github.com/PowerShell/PowerShell/releases">powershell</a>
+				<a target="_blank" href="https://github.com/Flow-Launcher/Flow.Launcher/releases">flowlauncher</a>				
+				<a target="_blank" href="https://zh.snipaste.com">snipaste</a>
+				<a target="_blank" href="https://staruml.io/?spm=5176.28103460.0.0.96a07551shVuYr">startuml</a>
+			</div>			
+			<div class="itemsub">
+				<a target="_blank" href="https://github.com/emanuele-f/PCAPdroid/releases">PCAPdroidDown</a>
+				<a target="_blank" href="https://emanuele-f.github.io/PCAPdroid/">PCAPdroidDoc</a>
+				<a target="_blank" href="https://taolive.taobao.com/download/index.html">tblivepc</a>
+				<a target="_blank" href="https://streamingtool.douyin.com">dylivepc</a>
+				<a target="_blank" href="https://live.kuaishou.com/live-partner">kslivepc</a>
+				<a target="_blank" href="https://www.ventoy.net/cn/download.html">ventory</a>
+				<a target="_blank" href="https://www.microsoft.com/zh-cn/software-download/windows10">windows10</a>
+				<a target="_blank" href="https://one.one.one.one">one.one.one.one</a>
+				<a target="_blank" href="https://www.flowlauncher.com">flowlauncher</a>	
+				<a target="_blank" href="https://getsharex.com/">getsharex</a>
+			</div>
+		</div>
+		<div class="item">
+			<div class="itemsub">
+				<a target="_blank" href="https://enigmaprotector.com/en/downloads.html">EnigmaVirtualBox</a>
+				<a target="_blank" href="https://www.x.com">x.com</a>
+				<a target="_blank" href="https://www.facebook.com">facebook.com</a>
+				<a target="_blank" href="https://www.whatsapp.com">whatsapp.com</a>
+				<a target="_blank" href="https://www.instagram.com">instagram.com</a>
+				<a target="_blank" href="https://telegram.org">telegram.org</a>
+				<a target="_blank" href="https://tiktok.com">tiktok.com</a>	
+				<a target="_blank" href="https://youtube.com">youtube.com</a>					
+			</div>
+			<div class="itemsub">
+				<a target="_blank" href="https://youtube.com">test2</a>
+			</div>
+			<div class="itemsub">
+				<a target="_blank" href="https://youtube.com">test3</a>
+			</div>
+		</div>
+		<div class="item">
+			<div class="itemsub">
+				<a target="_blank" href="https://rsj.beijing.gov.cn/ywsite/jflh/">北京积分落户</a>
+				<a target="_blank" href="https://ggzyfw.beijing.gov.cn/jyxxggjtbyqs/index.html">北京公共资源交易</a>
+				<a target="_blank" href="http://qstheory.cn">求是网站</a>					
+				<a target="_blank" href="https://www.gsxt.gov.cn/index.html">国家企业信用信息公示系统</a>
+				<a target="_blank" href="https://www.chinacourt.cn/law.shtml">中国法院网</a>
+				<a target="_blank" href="https://flk.npc.gov.cn/index?ZmY4MDgxODE3MjZiN2VhNTAxNzI4NDdlYjYwOTBiMjE">国家法律数据库</a>				
+				<a target="_blank" href="https://s.nia.gov.cn/mps/main.html">国家移民局</a>
+				<a target="_blank" href="https://gjzwfw.www.gov.cn/index.html">国家政务</a>				
+				<a target="_blank" href="https://zwfw.mct.gov.cn/wycx/shysspkjjg/">文化和旅游部人考级机构列表</a>
+				<a target="_blank" href="https://www.kaojionline.com/">文化和旅游部人才中心-职业</a>
+				<a target="_blank" href="https://www.mcasc.com.cn/certificate_query.html">文化和旅游部艺术发展中心-标准</a>
+				<a target="_blank" href="http://www.caa86.org">中国社会艺术协会</a>
+			</div>
+			<div class="itemsub">
+				<a target="_blank" href="https://www.court.gov.cn/shenpan/gengduo/77.html?f_link_type=f_linkinlinenote&flow_extra=eyJpbmxpbmVfZGlzcGxheV9wb3NpdGlvbiI6MCwiZG9jX3Bvc2l0aW9uIjowLCJkb2NfaWQiOiIzMzc3NjEwNGY4MGE1ZWFjLWM3ZmZmMzE5ZDJhOWI2MzUifQ%3D%3D">最高法指导案例</a>
+				<a target="_blank" href="https://zxfw.court.gov.cn/zxfw/#/pages/pc/home/index">人民法院在线服务网</a>
+				<a target="_blank" href="https://baoquan.court.gov.cn">人民法院网上保全系统</a>
+				<a target="_blank" href="https://tingshen.court.gov.cn/">中国庭审公开网</a>
+				<a target="_blank" href="https://wenshu.court.gov.cn">中国裁判文书网</a>
+				<a target="_blank" href="https://splcgk.court.gov.cn/gzfwww">中国审判流程信息公开网</a>
+				<a target="_blank" href="https://zxgk.court.gov.cn/zhzxgk/">中国执行信息公开网->综合查询</a>
+				<a target="_blank" href="https://jubao.court.gov.cn/home">人民法院违纪违法举报中心</a>
+				<a target="_blank" href="https://ssxfpt.court.gov.cn">人民法院网上信访平台</a>
+				<a target="_blank" href="https://www.12309.gov.cn">12309中国检查网</a>
+				<a target="_blank" href="https://www.12388.gov.cn">中央纪委国家监委举报平台</a>
+				<a target="_blank" href="https://pccz.court.gov.cn/pcajxxw/index/xxwsy">全国企业破产重整案件信息网</a>
+				<a target="_blank" href="https://ipc.court.gov.cn/zh-cn/index.html">最高人民法院知识产权法庭</a>
+				<a target="_blank" href="https://cmt.court.gov.cn/hssp-zw/#/index">中国海事审判信息网</a>
+			</div>
+			<div class="itemsub">
+				<a target="_blank" href="http://www.caa86.org">test</a>
+				<a target="_blank" href="https://www.zhipin.com">zhipin</a>
+				<a target="_blank" href="https://www.51job.com/">51job</a>
+				<a target="_blank" href="https://www.zhaopin.com/">zhaopin</a>
+				<a target="_blank" href="https://www.liepin.com">liepin</a>
+			</div>
+		</div>
+	</div>	
+</body>
+</html>

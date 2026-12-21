@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SaaS 个人导航 · MVP 设计稿</title>
+<style>
+  :root{
+    --bg:#F5F7FA; --card:#FFFFFF; --primary:#2563EB; --primary-dark:#1D4ED8;
+    --text:#1F2937; --text-2:#6B7280; --text-3:#9CA3AF; --border:#E5E7EB;
+    --danger:#DC2626; --radius:14px;
+    --shadow:0 4px 6px -1px rgba(0,0,0,.06),0 2px 4px -2px rgba(0,0,0,.04);
+    --shadow-lg:0 20px 40px -8px rgba(15,23,42,.18);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--text); background:var(--bg); -webkit-font-smoothing:antialiased;
+  }
+  svg{display:block}
+  .ico{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+  /* ===== 原型工具栏（非产品界面） ===== */
+  .proto-bar{
+    position:sticky;top:0;z-index:999;background:#111827;color:#fff;
+    padding:10px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+    box-shadow:0 2px 10px rgba(0,0,0,.2);
+  }
+  .proto-bar .label{font-size:12px;color:#9CA3AF;letter-spacing:.5px}
+  .proto-bar .label b{color:#F9FAFB;font-weight:600}
+  .proto-bar button{
+    border:1px solid #374151;background:#1F2937;color:#D1D5DB;
+    padding:7px 15px;border-radius:7px;font-size:13px;cursor:pointer;transition:.15s;
+  }
+  .proto-bar button:hover{background:#374151;color:#fff}
+  .proto-bar button.active{background:var(--primary);border-color:var(--primary);color:#fff}
+
+  .view{display:none}
+  .view.active{display:block}
+
+  /* ===== 登录 / 注册 ===== */
+  .auth{min-height:calc(100vh - 53px);display:grid;grid-template-columns:1fr 1fr;background:#fff}
+  .auth-brand{
+    position:relative;overflow:hidden;padding:72px 8%;color:#fff;
+    background:linear-gradient(135deg,#1E3A8A 0%,#2563EB 55%,#7C3AED 100%);
+    display:flex;flex-direction:column;justify-content:center;
+  }
+  .auth-brand::before,.auth-brand::after{
+    content:"";position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.12);
+  }
+  .auth-brand::before{width:520px;height:520px;right:-180px;top:-180px}
+  .auth-brand::after{width:360px;height:360px;left:-140px;bottom:-140px}
+  .auth-brand-inner{position:relative;z-index:1;max-width:460px}
+  .brand-logo{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:700;letter-spacing:-.3px}
+  .brand-mark{width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);display:grid;place-items:center}
+  .brand-mark .ico{width:20px;height:20px;stroke-width:2}
+  .auth-brand h1{font-size:46px;line-height:1.25;margin:56px 0 16px;font-weight:700;letter-spacing:-1px}
+  .auth-brand p{font-size:16px;line-height:1.8;color:rgba(255,255,255,.78);margin:0 0 44px}
+  .feature{display:flex;align-items:center;gap:12px;margin:14px 0;font-size:14px;color:rgba(255,255,255,.9)}
+  .feature span{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:12px}
+  .auth-panel{display:flex;align-items:center;justify-content:center;padding:48px 32px}
+  .auth-card{width:100%;max-width:400px}
+  .auth-card h2{font-size:28px;margin:0 0 8px;letter-spacing:-.5px}
+  .auth-card .sub{color:var(--text-2);font-size:14px;margin:0 0 28px}
+  .seg{display:flex;gap:4px;background:#F3F4F6;padding:4px;border-radius:10px;margin-bottom:24px}
+  .seg button{flex:1;border:0;background:transparent;padding:9px;border-radius:7px;font-size:14px;color:var(--text-2);cursor:pointer}
+  .seg button.active{background:#fff;color:var(--primary);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  .seg-small{display:flex;gap:18px;margin:-10px 0 22px;border-bottom:1px solid var(--border)}
+  .seg-small button{border:0;background:none;padding:0 0 10px;font-size:13px;color:var(--text-2);cursor:pointer;position:relative}
+  .seg-small button.active{color:var(--primary);font-weight:600}
+  .seg-small button.active::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--primary);border-radius:2px}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:13px;font-weight:600;margin-bottom:7px}
+  .input{
+    width:100%;height:44px;border:1px solid var(--border);border-radius:9px;padding:0 14px;
+    font-size:14px;outline:none;transition:.15s;background:#fff;font-family:inherit;
+  }
+  .input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+  .input::placeholder{color:#B6BDC8}
+  .input-row{display:flex;gap:10px}
+  .input-row .input{flex:1}
+  .code-btn{
+    width:122px;border:1px solid var(--primary);background:#EFF6FF;color:var(--primary);
+    border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;
+  }
+  .btn-primary{
+    width:100%;height:46px;border:0;background:var(--primary);color:#fff;border-radius:9px;
+    font-size:15px;font-weight:600;cursor:pointer;margin-top:8px;transition:.15s;
+  }
+  .btn-primary:hover{background:var(--primary-dark)}
+  .auth-foot{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--text-2);margin-top:16px}
+  .auth-foot a{color:var(--primary);text-decoration:none;cursor:pointer}
+  .agree{font-size:12px;color:var(--text-3);text-align:center;margin-top:24px;line-height:1.6}
+  .agree a{color:var(--text-2)}
+
+  /* ===== 导航页 ===== */
+  .app{min-height:calc(100vh - 53px)}
+  .header{
+    height:64px;background:#fff;border-bottom:1px solid var(--border);
+    display:flex;align-items:center;padding:0 32px;gap:28px;position:sticky;top:0;z-index:20;
+  }
+  .logo{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:700;white-space:nowrap}
+  .logo-mark{width:30px;height:30px;border-radius:9px;background:var(--primary);display:grid;place-items:center;color:#fff}
+  .logo-mark .ico{width:17px;height:17px;stroke-width:2.2}
+  .search{position:relative;flex:1;max-width:420px}
+  .search .ico{position:absolute;left:13px;top:12px;color:var(--text-3);width:17px;height:17px}
+  .search input{width:100%;height:42px;background:#F5F7FA;border:1px solid transparent;border-radius:9px;padding:0 14px 0 40px;font-size:14px;outline:none;font-family:inherit;transition:.15s}
+  .search input:focus{background:#fff;border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.08)}
+  .header-right{margin-left:auto;display:flex;align-items:center;gap:14px}
+  .user{display:flex;align-items:center;gap:8px;color:var(--text-2);font-size:13px}
+  .avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#60A5FA,#7C3AED);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700}
+  .btn-ghost{border:1px solid var(--border);background:#fff;color:var(--text);padding:8px 16px;border-radius:8px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px;font-family:inherit;transition:.15s}
+  .btn-ghost:hover{border-color:var(--primary);color:var(--primary)}
+  .btn-ghost .ico{width:14px;height:14px}
+
+  .tabs{background:#fff;border-bottom:1px solid var(--border);padding:0 32px;display:flex;align-items:stretch;gap:26px;height:50px;overflow-x:auto}
+  .tab{display:flex;align-items:center;gap:6px;border-bottom:2px solid transparent;font-size:14px;color:var(--text-2);cursor:pointer;white-space:nowrap;padding:0 2px}
+  .tab.active{color:var(--primary);font-weight:600;border-bottom-color:var(--primary)}
+  .tab-add{display:flex;align-items:center;color:var(--text-3);font-size:13px;cursor:pointer;gap:4px;white-space:nowrap}
+  .tab-add:hover{color:var(--primary)}
+
+  .main{max-width:1280px;margin:0 auto;padding:32px}
+  .page-head{display:flex;align-items:baseline;gap:12px;margin-bottom:22px}
+  .page-head h2{font-size:22px;margin:0;letter-spacing:-.3px}
+  .page-head span{font-size:13px;color:var(--text-3)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;align-items:start}
+  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border-top:4px solid var(--accent);overflow:hidden;transition:.18s}
+  .card:hover{box-shadow:0 10px 20px -6px rgba(15,23,42,.12);transform:translateY(-2px)}
+  .card-head{display:flex;align-items:center;gap:10px;padding:18px 18px 10px}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none}
+  .card-title{font-size:15px;font-weight:650}
+  .card-count{font-size:12px;color:var(--text-3);margin-left:auto}
+  .links{padding:4px 12px 14px;display:flex;flex-direction:column;gap:2px}
+  .link{display:flex;align-items:center;gap:10px;padding:8px 8px;border-radius:8px;font-size:13px;color:#374151;cursor:pointer;transition:.14s;text-decoration:none}
+  .link:hover{background:#EFF6FF;color:var(--primary-dark)}
+  .letter{width:25px;height:25px;border-radius:7px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:11px;font-weight:700;flex:none}
+  .link-arrow{margin-left:auto;color:var(--text-3);opacity:.55;width:13px;height:13px}
+  .link-actions{margin-left:auto;display:none;gap:2px;align-items:center}
+  .add-link{margin:0 12px 14px;padding:9px;border:1px dashed #D8DEE7;border-radius:8px;text-align:center;font-size:12px;color:var(--text-3);cursor:pointer;display:none}
+  .add-link:hover{border-color:var(--primary);color:var(--primary);background:#F8FAFF}
+  .add-board{
+    border:1.5px dashed #CBD5E1;border-radius:var(--radius);min-height:120px;
+    display:none;align-items:center;justify-content:center;gap:8px;color:var(--text-3);font-size:14px;cursor:pointer;background:rgba(255,255,255,.5)
+  }
+  .add-board:hover{border-color:var(--primary);color:var(--primary);background:#F8FAFF}
+
+  /* 编辑态 */
+  .edit-mode .link:hover{background:transparent;color:inherit}
+  .edit-mode .link-arrow{display:none}
+  .edit-mode .link-actions{display:flex}
+  .edit-mode .add-link{display:block}
+  .edit-mode .add-board{display:flex}
+  .edit-mode .card-actions,.edit-mode .tab-actions{display:flex}
+  .mini-btn{
+    width:22px;height:22px;border-radius:5px;display:grid;place-items:center;color:var(--text-3);
+    background:transparent;border:0;cursor:pointer;padding:0;
+  }
+  .mini-btn:hover{background:#F3F4F6;color:var(--text)}
+  .mini-btn.danger:hover{background:#FEE2E2;color:var(--danger)}
+  .mini-btn .ico{width:13px;height:13px;stroke-width:1.9}
+  .card-actions,.tab-actions{display:none;gap:1px;align-items:center;margin-left:auto}
+  .tab .tab-actions{margin-left:6px}
+  .edit-note{display:none;background:#EFF6FF;border:1px solid #BFDBFE;color:#1E40AF;font-size:13px;padding:10px 16px;border-radius:9px;margin-bottom:20px}
+  .edit-mode .edit-note{display:block}
+
+  /* ===== 弹窗设计 ===== */
+  .modal-stage{min-height:calc(100vh - 53px);background:#EEF1F6;padding:48px 24px 64px}
+  .stage-label{text-align:center;font-size:13px;color:var(--text-2);margin-bottom:28px}
+  .stage-label b{color:var(--text)}
+  .modal-row{display:flex;gap:48px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
+  .modal{
+    width:100%;max-width:440px;background:#fff;border-radius:16px;box-shadow:var(--shadow-lg);padding:28px;
+  }
+  .modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+  .modal-title{font-size:18px;font-weight:650}
+  .modal-close{color:var(--text-3);cursor:pointer;border:0;background:none;padding:2px}
+  .modal .field label{font-size:13px}
+  .modal .input{height:42px}
+  .hint{font-size:11px;color:var(--text-3);margin-top:6px;line-height:1.5}
+  .hint.error{color:var(--danger)}
+  .modal-foot{display:flex;justify-content:flex-end;gap:10px;margin-top:26px}
+  .btn-secondary{border:1px solid var(--border);background:#fff;color:var(--text);padding:0 20px;height:40px;border-radius:8px;font-size:14px;cursor:pointer;font-family:inherit}
+  .btn-secondary:hover{background:#F9FAFB}
+  .btn-solid{border:0;background:var(--primary);color:#fff;padding:0 20px;height:40px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer}
+  .btn-solid:hover{background:var(--primary-dark)}
+  .btn-solid.danger{background:var(--danger)}
+  .btn-solid.danger:hover{background:#B91C1C}
+  .warn-box{background:#FEF2F2;border:1px solid #FECACA;color:#B91C1C;font-size:13px;padding:12px 14px;border-radius:9px;margin:4px 0 8px;line-height:1.6}
+
+  @media(max-width:860px){
+    .auth{grid-template-columns:1fr}
+    .auth-brand{display:none}
+    .header{padding:0 18px;gap:14px}
+    .tabs{padding:0 18px;gap:18px}
+    .main{padding:20px 18px}
+    .grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- SVG 图标库 -->
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M13 5h6v6M19 5l-9 9"/><path d="M19 14v5H5V5h5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+</svg>
+
+<!-- 原型工具栏 -->
+<div class="proto-bar">
+  <span class="label"><b>SaaS 导航 · MVP 设计稿</b>　|　视图切换（工具栏非产品界面）</span>
+  <button class="active" data-view="auth">① 登录 / 注册</button>
+  <button data-view="browse">② 浏览态</button>
+  <button data-view="edit">③ 编辑态</button>
+  <button data-view="modal">④ 弹窗</button>
+</div>
+
+<!-- ========== 视图 1：登录 / 注册 ========== -->
+<div class="view active" id="view-auth">
+  <div class="auth">
+    <div class="auth-brand">
+      <div class="auth-brand-inner">
+        <div class="brand-logo"><span class="brand-mark"><svg class="ico"><use href="#i-grid"/></svg></span> NavHub</div>
+        <h1>你的常用网站<br>一页就够了</h1>
+        <p>把散落在各处的链接收进一个干净页面。<br>随时增删，随处打开，不用再改一行代码。</p>
+        <div class="feature"><span>✓</span> 面板 · 分栏 · 链接，三级自由组织</div>
+        <div class="feature"><span>✓</span> 在线管理，换台设备也在</div>
+        <div class="feature"><span>✓</span> 一秒搜索，几百条链接瞬间找到</div>
+      </div>
+    </div>
+    <div class="auth-panel">
+      <div class="auth-card">
+        <h2>欢迎回来</h2>
+        <p class="sub">登录你的导航空间，继续未完的事。</p>
+        <div class="seg">
+          <button class="active">登录</button>
+          <button>注册</button>
+        </div>
+        <div class="seg-small">
+          <button class="active">密码登录</button>
+          <button>验证码登录</button>
+        </div>
+        <div class="field">
+          <label>邮箱 / 手机号</label>
+          <input class="input" placeholder="请输入邮箱或手机号">
+        </div>
+        <div class="field">
+          <label>密码</label>
+          <input class="input" type="password" placeholder="请输入密码">
+        </div>
+        <button class="btn-primary">登录</button>
+        <div class="auth-foot">
+          <a>忘记密码？</a>
+          <a>验证码登录 →</a>
+        </div>
+        <div class="agree">登录即代表同意 <a>《用户协议》</a> 与 <a>《隐私政策》</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 视图 2：浏览态 ========== -->
+<div class="view" id="view-browse">
+  <div class="app">
+    <div class="header">
+      <div class="logo"><span class="logo-mark"><svg class="ico"><use href="#i-grid"/></svg></span> NavHub</div>
+      <div class="search">
+        <svg class="ico"><use href="#i-search"/></svg>
+        <input id="searchInput" placeholder="搜索链接名称…">
+      </div>
+      <div class="header-right">
+        <div class="user"><span class="avatar">陆</span> 陆大宏</div>
+        <button class="btn-ghost"><svg class="ico"><use href="#i-edit"/></svg> 编辑</button>
+      </div>
+    </div>
+    <div class="tabs">
+      <div class="tab active">AI 工具箱</div>
+      <div class="tab">开发资源</div>
+      <div class="tab">生活政务</div>
+      <div class="tab-add"><svg class="ico" style="width:14px;height:14px"><use href="#i-plus"/></svg> 新建面板</div>
+    </div>
+    <div class="main">
+      <div class="page-head"><h2>AI 工具箱</h2><span>3 个分栏 · 12 个链接</span></div>
+      <div class="grid" id="browseGrid">
+        <div class="card" style="--accent:#3B82F6;--accent-soft:#EFF6FF" data-col="大模型对话">
+          <div class="card-head"><span class="dot"></span><span class="card-title">大模型对话</span><span class="card-count">5</span></div>
+          <div class="links">
+            <a class="link" href="#"><span class="letter">D</span>deepseek<svg class="ico link-arrow"><use href="#i-ext"/></svg></a>
+            <a class="link" href="#"><span class="letter">K</span>kimi<svg class="ico link-arrow"><use href="#i-ext"/></svg></a>
+            <a class="link" href="#"><span class="letter">豆</span>豆包<svg class="ico link-arrow"><use href="#i-ext"/></svg></a>
+            <a class="link" href="#"><span class="letter">元</span>腾讯元宝<svg class="ico link-arrow"><use href="#i-ext"/></svg></a>
+            <a class="link" href="#"><span class="letter">千</span>阿里千问<svg class="ico link-arrow"><use href="#i-ext"/></svg></a>
+          </div>
+        </div>
+        <div class="card" style="--accent:#8B5CF6;--accent-soft:#F5F3FF" data-col="AI IDE">
+          <div class="card-head"><span class="dot"></span><span class="card-title">AI IDE</span><span class="card-count">4</span></div>
+          <div class="links">
+            <a class="link" href="#"><span class="letter">C</span>cursor<svg class="ico link-arrow"><use href="#i-ext"/></svg></a>
+            <a class="link" href="#"><span class="letter">W</span>workbuddy<svg class="ico link-arrow"><use href="#i-ext"/></svg></a>
+            <a class="link" href="#"><span class="letter">T</span>trae<svg class="ico link-arrow"><use href="#i-ext"/></svg></a>
+            <a class="link" href="#"><span class="letter">Z</span>zed<svg class="ico link-arrow"><use href="#i-ext"/></svg></a>
+          </div>
+        </div>
+        <div class="card" style="--accent:#10B981;--accent-soft:#ECFDF5" data-col="Agent 平台">
+          <div class="card-head"><span class="dot"></span><span class="card-title">Agent 平台</span><span class="card-count">3</span></div>
+          <div class="links">
+            <a class="link" href="#"><span class="letter">O</span>openclaw<svg class="ico link-arrow"><use href="#i-ext"/></svg></a>
+            <a class="link" href="#"><span class="letter">M</span>manus<svg class="ico link-arrow"><use href="#i-ext"/></svg></a>
+            <a class="link" href="#"><span class="letter">I</span>ima.copilot<svg class="ico link-arrow"><use href="#i-ext"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="page-head" style="margin-top:32px"><h2>提示</h2><span>浏览态不显示任何编辑入口 —— 这是"大气"的关键</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 视图 3：编辑态 ========== -->
+<div class="view" id="view-edit">
+  <div class="app edit-mode">
+    <div class="header">
+      <div class="logo"><span class="logo-mark"><svg class="ico"><use href="#i-grid"/></svg></span> NavHub</div>
+      <div class="search">
+        <svg class="ico"><use href="#i-search"/></svg>
+        <input id="searchInput2" placeholder="搜索链接名称…">
+      </div>
+      <div class="header-right">
+        <div class="user"><span class="avatar">陆</span> 陆大宏</div>
+        <button class="btn-ghost" style="border-color:var(--primary);color:var(--primary)"><svg class="ico"><use href="#i-check"/></svg> 完成编辑</button>
+      </div>
+    </div>
+    <div class="tabs">
+      <div class="tab active">AI 工具箱
+        <span class="tab-actions">
+          <button class="mini-btn" title="重命名"><svg class="ico"><use href="#i-edit"/></svg></button>
+          <button class="mini-btn" title="上移"><svg class="ico"><use href="#i-up"/></svg></button>
+          <button class="mini-btn" title="下移"><svg class="ico"><use href="#i-down"/></svg></button>
+          <button class="mini-btn danger" title="删除"><svg class="ico"><use href="#i-trash"/></svg></button>
+        </span>
+      </div>
+      <div class="tab">开发资源
+        <span class="tab-actions">
+          <button class="mini-btn" title="重命名"><svg class="ico"><use href="#i-edit"/></svg></button>
+          <button class="mini-btn" title="上移"><svg class="ico"><use href="#i-up"/></svg></button>
+          <button class="mini-btn" title="下移"><svg class="ico"><use href="#i-down"/></svg></button>
+          <button class="mini-btn danger" title="删除"><svg class="ico"><use href="#i-trash"/></svg></button>
+        </span>
+      </div>
+      <div class="tab">生活政务
+        <span class="tab-actions">
+          <button class="mini-btn" title="重命名"><svg class="ico"><use href="#i-edit"/></svg></button>
+          <button class="mini-btn" title="上移"><svg class="ico"><use href="#i-up"/></svg></button>
+          <button class="mini-btn" title="下移"><svg class="ico"><use href="#i-down"/></svg></button>
+          <button class="mini-btn danger" title="删除"><svg class="ico"><use href="#i-trash"/></svg></button>
+        </span>
+      </div>
+      <div class="tab-add"><svg class="ico" style="width:14px;height:14px"><use href="#i-plus"/></svg> 新建面板</div>
+    </div>
+    <div class="main">
+      <div class="edit-note">✏️ 编辑态：所有管理入口已显示。改动即时生效，点「完成编辑」回到干净视图。</div>
+      <div class="page-head"><h2>AI 工具箱</h2><span>3 个分栏 · 12 个链接</span></div>
+      <div class="grid" id="editGrid">
+        <div class="card" style="--accent:#3B82F6;--accent-soft:#EFF6FF">
+          <div class="card-head"><span class="dot"></span><span class="card-title">大模型对话</span>
+            <span class="card-actions">
+              <button class="mini-btn" title="重命名"><svg class="ico"><use href="#i-edit"/></svg></button>
+              <button class="mini-btn" title="上移"><svg class="ico"><use href="#i-up"/></svg></button>
+              <button class="mini-btn" title="下移"><svg class="ico"><use href="#i-down"/></svg></button>
+              <button class="mini-btn danger" title="删除"><svg class="ico"><use href="#i-trash"/></svg></button>
+            </span>
+          </div>
+          <div class="links">
+            <div class="link"><span class="letter">D</span>deepseek<span class="link-actions">
+              <button class="mini-btn" title="编辑"><svg class="ico"><use href="#i-edit"/></svg></button><button class="mini-btn" title="上移"><svg class="ico"><use href="#i-up"/></svg></button><button class="mini-btn" title="下移"><svg class="ico"><use href="#i-down"/></svg></button><button class="mini-btn danger" title="删除"><svg class="ico"><use href="#i-trash"/></svg></button></span></div>
+            <div class="link"><span class="letter">K</span>kimi<span class="link-actions">
+              <button class="mini-btn" title="编辑"><svg class="ico"><use href="#i-edit"/></svg></button><button class="mini-btn" title="上移"><svg class="ico"><use href="#i-up"/></svg></button><button class="mini-btn" title="下移"><svg class="ico"><use href="#i-down"/></svg></button><button class="mini-btn danger" title="删除"><svg class="ico"><use href="#i-trash"/></svg></button></span></div>
+            <div class="link"><span class="letter">豆</span>豆包<span class="link-actions">
+              <button class="mini-btn" title="编辑"><svg class="ico"><use href="#i-edit"/></svg></button><button class="mini-btn" title="上移"><svg class="ico"><use href="#i-up"/></svg></button><button class="mini-btn" title="下移"><svg class="ico"><use href="#i-down"/></svg></button><button class="mini-btn danger" title="删除"><svg class="ico"><use href="#i-trash"/></svg></button></span></div>
+          </div>
+          <div class="add-link"><svg class="ico" style="width:13px;height:13px;display:inline-block;vertical-align:-2px"><use href="#i-plus"/></svg> 添加链接</div>
+        </div>
+        <div class="card" style="--accent:#8B5CF6;--accent-soft:#F5F3FF">
+          <div class="card-head"><span class="dot"></span><span class="card-title">AI IDE</span>
+            <span class="card-actions">
+              <button class="mini-btn" title="重命名"><svg class="ico"><use href="#i-edit"/></svg></button>
+              <button class="mini-btn" title="上移"><svg class="ico"><use href="#i-up"/></svg></button>
+              <button class="mini-btn" title="下移"><svg class="ico"><use href="#i-down"/></svg></button>
+              <button class="mini-btn danger" title="删除"><svg class="ico"><use href="#i-trash"/></svg></button>
+            </span>
+          </div>
+          <div class="links">
+            <div class="link"><span class="letter">C</span>cursor<span class="link-actions">
+              <button class="mini-btn" title="编辑"><svg class="ico"><use href="#i-edit"/></svg></button><button class="mini-btn" title="上移"><svg class="ico"><use href="#i-up"/></svg></button><button class="mini-btn" title="下移"><svg class="ico"><use href="#i-down"/></svg></button><button class="mini-btn danger" title="删除"><svg class="ico"><use href="#i-trash"/></svg></button></span></div>
+            <div class="link"><span class="letter">W</span>workbuddy<span class="link-actions">
+              <button class="mini-btn" title="编辑"><svg class="ico"><use href="#i-edit"/></svg></button><button class="mini-btn" title="上移"><svg class="ico"><use href="#i-up"/></svg></button><button class="mini-btn" title="下移"><svg class="ico"><use href="#i-down"/></svg></button><button class="mini-btn danger" title="删除"><svg class="ico"><use href="#i-trash"/></svg></button></span></div>
+          </div>
+          <div class="add-link"><svg class="ico" style="width:13px;height:13px;display:inline-block;vertical-align:-2px"><use href="#i-plus"/></svg> 添加链接</div>
+        </div>
+        <div class="card" style="--accent:#10B981;--accent-soft:#ECFDF5">
+          <div class="card-head"><span class="dot"></span><span class="card-title">Agent 平台</span>
+            <span class="card-actions">
+              <button class="mini-btn" title="重命名"><svg class="ico"><use href="#i-edit"/></svg></button>
+              <button class="mini-btn" title="上移"><svg class="ico"><use href="#i-up"/></svg></button>
+              <button class="mini-btn" title="下移"><svg class="ico"><use href="#i-down"/></svg></button>
+              <button class="mini-btn danger" title="删除"><svg class="ico"><use href="#i-trash"/></svg></button>
+            </span>
+          </div>
+          <div class="links">
+            <div class="link"><span class="letter">O</span>openclaw<span class="link-actions">
+              <button class="mini-btn" title="编辑"><svg class="ico"><use href="#i-edit"/></svg></button><button class="mini-btn" title="上移"><svg class="ico"><use href="#i-up"/></svg></button><button class="mini-btn" title="下移"><svg class="ico"><use href="#i-down"/></svg></button><button class="mini-btn danger" title="删除"><svg class="ico"><use href="#i-trash"/></svg></button></span></div>
+          </div>
+          <div class="add-link"><svg class="ico" style="width:13px;height:13px;display:inline-block;vertical-align:-2px"><use href="#i-plus"/></svg> 添加链接</div>
+        </div>
+        <div class="add-board"><svg class="ico" style="width:18px;height:18px"><use href="#i-plus"/></svg> 添加分栏</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 视图 4：弹窗 ========== -->
+<div class="view" id="view-modal">
+  <div class="modal-stage">
+    <div class="stage-label"><b>弹窗组件</b>　—　新增/编辑统一弹窗；删除统一二次确认</div>
+    <div class="modal-row">
+      <div class="modal">
+        <div class="modal-head"><span class="modal-title">添加链接</span><button class="modal-close"><svg class="ico"><use href="#i-close"/></svg></button></div>
+        <div class="field"><label>名称</label><input class="input" placeholder="例如：deepseek"></div>
+        <div class="field">
+          <label>网址</label>
+          <input class="input" placeholder="https://chat.deepseek.com">
+          <div class="hint">必须以 http:// 或 https:// 开头</div>
+        </div>
+        <div class="modal-foot">
+          <button class="btn-secondary">取消</button>
+          <button class="btn-solid">保存</button>
+        </div>
+      </div>
+      <div class="modal" style="max-width:400px">
+        <div class="modal-head"><span class="modal-title">删除面板</span><button class="modal-close"><svg class="ico"><use href="#i-close"/></svg></button></div>
+        <p style="margin:0 0 14px;font-size:14px;color:var(--text-2)">确定删除「AI 工具箱」吗？</p>
+        <div class="warn-box">其下 3 个分栏、12 个链接会被一并删除，此操作不可撤销。</div>
+        <div class="modal-foot">
+          <button class="btn-secondary">取消</button>
+          <button class="btn-solid danger">确认删除</button>
+        </div>
+      </div>
+    </div>
+    <div class="stage-label" style="margin-top:40px">其他弹窗（新增面板 / 新增分栏 / 编辑链接）沿用同一套样式，字段数量不同而已。</div>
+  </div>
+</div>
+
+<script>
+  // 原型视图切换
+  document.querySelectorAll('.proto-bar button').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      document.querySelectorAll('.proto-bar button').forEach(function(b){b.classList.remove('active')});
+      document.querySelectorAll('.view').forEach(function(v){v.classList.remove('active')});
+      btn.classList.add('active');
+      document.getElementById('view-'+btn.dataset.view).classList.add('active');
+      window.scrollTo(0,0);
+    });
+  });
+  // 搜索交互演示：按链接名称实时过滤
+  function bindSearch(inputId, gridId){
+    var input=document.getElementById(inputId), grid=document.getElementById(gridId);
+    if(!input||!grid) return;
+    input.addEventListener('input',function(){
+      var q=input.value.trim().toLowerCase();
+      grid.querySelectorAll('.card').forEach(function(card){
+        var hit=false;
+        card.querySelectorAll('.link').forEach(function(link){
+          var t=link.textContent.toLowerCase();
+          var show=!q||t.indexOf(q)>-1;
+          link.style.display=show?'':'none';
+          if(show) hit=true;
+        });
+        card.style.display=hit?'':'none';
+      });
+    });
+  }
+  bindSearch('searchInput','browseGrid');
+  bindSearch('searchInput2','editGrid');
+</script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+
+
+开始按
+D:\work\weimiao\my-navigation\doc\saas-navigation-mvp-implementation-plan.md
+D:\work\weimiao\my-navigation\doc\saas-navigation-mvp-ui.html
+实施。
+ai 中间产物放在tmp 目录下。
+写完代码，你写单元测试.单元测试放在ui 和backend 各自目录test 下。
+整体黑盒子测试产物你放在back-box-testing
+你要完成单元测试，和黑盒测试，并完成人工模拟测试。
+测试手机号：18210093282
+测试邮箱:2565557657@qq.com
+手机验证码，邮箱验证码，你只实现不用测。上面的测试账号，你可以在代码里绕过验证码。只验证密码即可。
+
+
+
+现在写实现plan，要求达到ai 落地的程度。
+技术要求：
+用rust,框架你推荐。前端用html,csss,react 实现。编译打包用vite 
+数据库用mysql
+配置在.env中
+你根据之前写的需求，和ui设计。实现。
+前端代码放在ui 中
+后端代码放在backend
+我想不到的你帮我想，我说错的你帮我纠正。
+plan存入:D:\work\weimiao\my-navigation\doc
+
+--------------------
+D:\work\weimiao\my-navigation\doc\webguide.html
+是我写的手工添加链接的个人导航。
+现在我要设计一个saas 的导航。
+你给我一个mvp 设计。只设计功能，交互方式，Ui
+我想到的功能：
+1.登录注册(邮箱，手机号，验证码 方式注册)。
+2.面板（含面板名字）的添加和删除，面板分栏的添加和删除，分栏也要有自己的名字。
+分栏上的链接和名字的添加和删除。
+3.界面要大气，美观。布局合理。
+4.我没想到的，你帮我想。一定要最简原则。
+4.设计产物存入D:\work\weimiao\my-navigation\doc\
+
+不用提怎么实现，实现是下一步的事儿。
+
+

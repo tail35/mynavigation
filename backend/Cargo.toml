@@ -1,0 +1,42 @@
+[package]
+name = "nav-backend"
+version = "0.1.0"
+edition = "2021"
+description = "SaaS personal navigation MVP backend"
+
+[lib]
+name = "nav_backend"
+path = "src/lib.rs"
+
+[[bin]]
+name = "nav-backend"
+path = "src/main.rs"
+
+[[test]]
+name = "backend_integration"
+path = "test/backend_integration.rs"
+
+[[test]]
+name = "cors_test"
+path = "test/cors_test.rs"
+
+[dev-dependencies]
+tower = { version = "0.5", features = ["util"] }
+
+[dependencies]
+axum = "0.8"
+tokio = { version = "1", features = ["full"] }
+sqlx = { version = "0.8", features = ["mysql", "runtime-tokio", "tls-rustls", "macros", "chrono"] }
+argon2 = "0.5"
+jsonwebtoken = "9"
+dotenvy = "0.15"
+tower-http = { version = "0.6", features = ["cors", "fs", "trace"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", features = ["serde"] }
+sha2 = "0.10"
+regex = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+rand = "0.8"
+lettre = { version = "0.11", default-features = false, features = ["tokio1-rustls-tls", "smtp-transport", "builder"] }
