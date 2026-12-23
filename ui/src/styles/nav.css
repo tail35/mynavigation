@@ -28,22 +28,21 @@
 .page-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 22px; }
 .page-head h2 { font-size: 22px; margin: 0; letter-spacing: -.3px; }
 .page-head span { font-size: 13px; color: var(--text-3); }
-/* 当前面板所有分栏等比平分整行宽度：--col-count 由 JS 注入分栏数，minmax(0,1fr) 防长内容撑破轨道 */
-.grid { display: grid; grid-template-columns: repeat(var(--col-count, 1), minmax(0, 1fr)); gap: 20px; align-items: start; }
+/* 高度驱动自适应：--grid-cols 由 JS 按视口高度算出的列数与权重注入 */
+.grid { display: grid; grid-template-columns: var(--grid-cols, 1fr); gap: 20px; align-items: start; }
+.grid-overflow { overflow-x: auto; padding-bottom: 8px; }
 .card { width: 100%; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); border-top: 4px solid var(--accent); overflow: hidden; transition: .18s; }
 .card:hover { box-shadow: 0 10px 20px -6px rgba(15,23,42,.12); transform: translateY(-2px); }
 .card-head { display: flex; align-items: center; gap: 10px; padding: 18px 18px 10px; }
 .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); flex: none; }
 .card-title { font-size: 15px; font-weight: 650; }
 .card-count { font-size: 12px; color: var(--text-3); margin-left: auto; }
-/* 默认：单列完整显示（chip 撑满、名字不截断） */
-.links { padding: 10px 12px 14px; display: flex; flex-direction: column; gap: 4px; }
+/* 列数由算法注入（--inner-cols），行距 30+4=34px 与高度模型一致 */
+.links { padding: 10px 12px 14px; display: grid; grid-template-columns: repeat(var(--inner-cols, 1), minmax(0, 1fr)); row-gap: 4px; column-gap: 6px; align-content: start; }
 .chip { position: relative; display: flex; align-items: center; justify-content: flex-start; gap: 8px; height: 30px; padding: 0 10px; border-radius: 7px; background: var(--accent-soft); color: var(--text); font-size: 13px; font-weight: 500; text-decoration: none; cursor: pointer; transition: .14s; overflow: hidden; }
 .chip-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 a.chip:hover { background: var(--accent); color: #fff; }
-/* 超过 15 个 chip：自动降级为多列网格压缩高度 */
-.links:has(> .chip:nth-child(16)) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; align-content: start; }
-.links:has(> .chip:nth-child(16)) .chip { justify-content: center; padding: 0 7px; }
+.links.multi-col .chip { justify-content: center; padding: 0 7px; }
 .chip-actions { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; gap: 0; background: var(--card); }
 .chip-edit:hover .chip-actions { display: flex; }
 .chip-actions .mini-btn { width: 18px; height: 22px; }
@@ -102,5 +101,7 @@ a.chip:hover { background: var(--accent); color: #fff; }
   .tabs { padding: 0 18px; gap: 18px; }
   .main { padding: 20px 18px; }
   .grid { grid-template-columns: 1fr; }
+  .links { grid-template-columns: 1fr; }
+  .links.multi-col .chip { justify-content: flex-start; padding: 0 10px; }
   .user { display: none; }
 }

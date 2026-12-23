@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { BoardTabs } from '../components/BoardTabs';
 import { ColumnCard } from '../components/ColumnCard';
 import { EmptyState } from '../components/EmptyState';
@@ -10,14 +10,33 @@ import { LinkModal } from '../components/LinkModal';
 import { ConfirmModal } from '../components/ConfirmModal';
 import { Toast } from '../components/Toast';
 import { useNav } from '../store/NavContext';
+import {
+  CHROME_HEIGHT,
+  EDIT_NOTE_HEIGHT,
+  computeGridLayout,
+  estimateGridWidth,
+} from '../layout';
 import { filterBoardsByQuery } from '../utils';
 
 export function NavPage() {
   const { boards, activeBoardId, editMode, searchQuery, loading, loadBoards, openModal } = useNav();
+  const gridRef = useRef<HTMLDivElement>(null);
+  const [viewport, setViewport] = useState({ width: window.innerWidth, height: window.innerHeight });
+  const [measuredGridWidth, setMeasuredGridWidth] = useState(0);
 
   useEffect(() => {
     void loadBoards();
   }, [loadBoards]);
+
+  useEffect(() => {
+    const sync = () => {
+      setViewport({ width: window.innerWidth, height: window.innerHeight });
+      setMeasuredGridWidth(gridRef.current?.clientWidth ?? 0);
+    };
+    sync();
+    window.addEventListener('resize', sync);
+    return () => window.removeEventListener('resize', sync);
+  }, []);
 
   const activeFull = boards.find((b) => b.id === activeBoardId) ?? boards[0] ?? null;
   const active = activeFull ? filterBoardsByQuery([activeFull], searchQuery)[0] ?? null : null;
@@ -26,6 +45,13 @@ export function NavPage() {
     : [];
   const linkCount = sortedColumns.reduce((sum, column) => sum + column.links.length, 0);
   const noLinks = sortedColumns.length > 0 && linkCount === 0 && !searchQuery.trim() && !editMode;
+
+  const layout = computeGridLayout(
+    sortedColumns.map((column) => ({ id: column.id, count: column.links.length })),
+    measuredGridWidth || estimateGridWidth(viewport.width),
+    viewport.height,
+    CHROME_HEIGHT + (editMode ? EDIT_NOTE_HEIGHT : 0),
+  );
 
   return (
     <div className={`app ${editMode ? 'edit-mode' : ''}`}>
@@ -48,7 +74,11 @@ export function NavPage() {
               <h2>{active.name}</h2>
               <span>{active.columns.length} 个分栏 · {linkCount} 个链接</span>
             </div>
-            <div className="grid" style={{ '--col-count': sortedColumns.length } as React.CSSProperties}>
+            <div
+              ref={gridRef}
+              className={`grid${layout.overflow ? ' grid-overflow' : ''}`}
+              style={{ '--grid-cols': layout.gridTemplateColumns } as React.CSSProperties}
+            >
               {sortedColumns.length === 0 ? (
                 <EmptyState variant="no-columns" />
               ) : (
@@ -59,6 +89,7 @@ export function NavPage() {
                     boardId={active.id}
                     index={index}
                     total={sortedColumns.length}
+                    innerCols={layout.columns[index]?.innerCols ?? 1}
                   />
                 ))
               )}

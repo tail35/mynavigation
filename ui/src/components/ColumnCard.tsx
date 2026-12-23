@@ -10,9 +10,10 @@ interface Props {
   boardId: number;
   index: number;
   total: number;
+  innerCols: number;
 }
 
-export function ColumnCard({ column, boardId, index, total }: Props) {
+export function ColumnCard({ column, boardId, index, total, innerCols }: Props) {
   const { editMode, openModal, reorderColumn, showToast } = useNav();
   const accent = accentFor(column.position);
   const style = { '--accent': accent.accent, '--accent-soft': accent.soft } as CSSProperties;
@@ -44,7 +45,10 @@ export function ColumnCard({ column, boardId, index, total }: Props) {
           </span>
         )}
       </div>
-      <div className="links">
+      <div
+        className={`links${innerCols > 1 ? ' multi-col' : ''}`}
+        style={{ '--inner-cols': innerCols } as CSSProperties}
+      >
         {column.links.map((link, linkIndex) => (
           <LinkItem
             key={link.id}

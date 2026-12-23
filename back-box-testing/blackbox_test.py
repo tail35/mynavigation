@@ -167,7 +167,8 @@ def main() -> int:
     )
     reg_email_2 = f"reg2-{stamp_reg}@test.navhub.local"
     # 邮箱注册带合法手机号（用随机号段内号码避免与已有账号冲突）
-    reg_phone = f"13{int(stamp_reg) % 10}{stamp_reg[1:]}1234"[:11]
+    # 号段正则要求 13[3-9]，第三位限定在 3-9 避免随机到 130/131/132 偶发失败
+    reg_phone = f"13{3 + (int(stamp_reg) % 7)}{stamp_reg[1:]}1234"[:11]
     expect_code(
         "邮箱注册带合法手机号成功",
         call("POST", "/api/auth/register", {"email": reg_email_2, "phone": reg_phone, "password": PASSWORD, "code": "000000"}),
