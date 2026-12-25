@@ -48,6 +48,20 @@ pub struct ReorderReq {
     pub direction: String,
 }
 
+/// 拖拽移动链接：可跨分栏、跨面板（由 target_column_id 决定）。
+#[derive(Debug, Deserialize)]
+pub struct MoveLinkReq {
+    pub target_column_id: u64,
+    pub target_index: u32,
+}
+
+/// 拖拽移动分栏：可跨面板（由 target_board_id 决定）。
+#[derive(Debug, Deserialize)]
+pub struct MoveColumnReq {
+    pub target_board_id: u64,
+    pub target_index: u32,
+}
+
 /// 认证成功返回。
 #[derive(Debug, Serialize)]
 pub struct AuthData {

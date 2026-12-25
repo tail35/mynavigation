@@ -61,6 +61,15 @@ pub async fn next_position(
     Ok(max.unwrap_or(-1) + 1)
 }
 
+/// 把 id 从列表中移除后，按 target_index 插入，返回连续排列的新顺序。
+/// target_index 以「移除 id 后」的列表为基准，超界时自动夹取到末尾。
+pub fn move_id_to_index(ids: &[u64], id: u64, target_index: usize) -> Vec<u64> {
+    let mut rest: Vec<u64> = ids.iter().copied().filter(|&x| x != id).collect();
+    let index = target_index.min(rest.len());
+    rest.insert(index, id);
+    rest
+}
+
 /// 相邻交换排序；table/parent_col 仅由代码内常量传入，值全部绑定参数。
 pub async fn reorder_item(
     pool: &MySqlPool,

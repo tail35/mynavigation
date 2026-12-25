@@ -50,6 +50,7 @@ async fn main() {
             patch(columns::update_column).delete(columns::delete_column),
         )
         .route("/columns/{id}/reorder", post(columns::reorder_column))
+        .route("/columns/{id}/move", post(columns::move_column))
         .route("/columns/{id}/links", post(columns::create_link))
         // 链接
         .route(
@@ -57,6 +58,7 @@ async fn main() {
             patch(links::update_link).delete(links::delete_link),
         )
         .route("/links/{id}/reorder", post(links::reorder_link))
+        .route("/links/{id}/move", post(links::move_link))
         .layer(middleware::from_fn_with_state(state.clone(), auth_middleware));
 
     // 静态目录用编译期绝对路径，避免依赖进程启动时的当前工作目录。

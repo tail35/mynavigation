@@ -6,11 +6,13 @@ use axum::{
 };
 
 use crate::auth::UserId;
-use crate::dto::{ColumnData, LinkData, LinkReq, NameReq, ReorderReq};
+use crate::dto::{ColumnData, LinkData, LinkReq, MoveColumnReq, NameReq, ReorderReq};
 use crate::error::AppError;
 use crate::models::{Link, NavColumn};
 use crate::response::{ok_json, ApiResponse};
-use crate::routes::{ensure_column_owner, next_position, reorder_item};
+use crate::routes::{
+    ensure_board_owner, ensure_column_owner, move_id_to_index, next_position, reorder_item,
+};
 use crate::state::AppState;
 use crate::validation::{is_valid_name, is_valid_url};
 
@@ -66,6 +68,65 @@ pub async fn reorder_column(
         .fetch_one(&state.pool)
         .await?;
     reorder_item(&state.pool, "nav_columns", "board_id", board_id, id, &req.direction).await?;
+    Ok(ok_json(()))
+}
+
+/// POST /api/columns/:id/move —— 拖拽移动到指定面板与索引（支持跨面板）。
+pub async fn move_column(
+    State(state): State<AppState>,
+    UserId(user_id): UserId,
+    Path(id): Path<u64>,
+    Json(req): Json<MoveColumnReq>,
+) -> Result<Json<ApiResponse<()>>, AppError> {
+    ensure_column_owner(&state.pool, user_id, id).await?;
+    ensure_board_owner(&state.pool, user_id, req.target_board_id).await?;
+
+    let mut tx = state.pool.begin().await?;
+    let (source_board_id, _): (u64, i32) =
+        sqlx::query_as("SELECT board_id, position FROM nav_columns WHERE id=?")
+            .bind(id)
+            .fetch_one(&mut *tx)
+            .await?;
+
+    let target_ids: Vec<u64> = sqlx::query_scalar(
+        "SELECT id FROM nav_columns WHERE board_id=? AND id<>? ORDER BY position ASC, id ASC",
+    )
+    .bind(req.target_board_id)
+    .bind(id)
+    .fetch_all(&mut *tx)
+    .await?;
+    let ordered = move_id_to_index(&target_ids, id, req.target_index as usize);
+
+    if source_board_id != req.target_board_id {
+        let remain: Vec<u64> = sqlx::query_scalar(
+            "SELECT id FROM nav_columns WHERE board_id=? AND id<>? ORDER BY position ASC, id ASC",
+        )
+        .bind(source_board_id)
+        .bind(id)
+        .fetch_all(&mut *tx)
+        .await?;
+        for (pos, cid) in remain.iter().enumerate() {
+            sqlx::query("UPDATE nav_columns SET position=? WHERE id=?")
+                .bind(pos as i32)
+                .bind(*cid)
+                .execute(&mut *tx)
+                .await?;
+        }
+        sqlx::query("UPDATE nav_columns SET board_id=? WHERE id=?")
+            .bind(req.target_board_id)
+            .bind(id)
+            .execute(&mut *tx)
+            .await?;
+    }
+
+    for (pos, cid) in ordered.iter().enumerate() {
+        sqlx::query("UPDATE nav_columns SET position=? WHERE id=?")
+            .bind(pos as i32)
+            .bind(*cid)
+            .execute(&mut *tx)
+            .await?;
+    }
+    tx.commit().await?;
     Ok(ok_json(()))
 }
 

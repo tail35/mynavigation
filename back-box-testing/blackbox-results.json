@@ -1,6 +1,6 @@
 {
-  "started": "2026-12-23 22:16:54",
-  "finished": "2026-12-23 22:17:08",
+  "started": "2026-12-24 00:39:16",
+  "finished": "2026-12-24 00:39:28",
   "summary": {
     "passed": 56,
     "failed": 0
@@ -39,7 +39,7 @@
     {
       "name": "手机号免密码登录成功（空密码）",
       "status": "PASS",
-      "detail": "{'code': 0, 'message': 'ok', 'data': {'token': 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOjEsImV4cCI6MTc5ODY0MDIxNSw"
+      "detail": "{'code': 0, 'message': 'ok', 'data': {'token': 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOjEsImV4cCI6MTc5ODY0ODc1Nyw"
     },
     {
       "name": "邮箱空密码登录仍被拒绝",
@@ -89,7 +89,7 @@
     {
       "name": "POST /api/boards 创建面板",
       "status": "PASS",
-      "detail": "{'code': 0, 'message': 'ok', 'data': {'board': {'id': 71, 'name': '黑盒面板A-1798035414', 'position': 11}}}"
+      "detail": "{'code': 0, 'message': 'ok', 'data': {'board': {'id': 93, 'name': '黑盒面板A-1798043956', 'position': 14}}}"
     },
     {
       "name": "POST /api/boards 创建第二个面板",
@@ -114,12 +114,12 @@
     {
       "name": "GET /api/boards 返回服务端记住的面板",
       "status": "PASS",
-      "detail": "active=74, expect=74"
+      "detail": "active=96, expect=96"
     },
     {
       "name": "换设备重新登录后恢复到记住的面板",
       "status": "PASS",
-      "detail": "active=74"
+      "detail": "active=96"
     },
     {
       "name": "设置他人面板为 active 返回 40300",
@@ -219,7 +219,7 @@
     {
       "name": "嵌套结构：面板 > 分栏 > 链接 一次返回",
       "status": "PASS",
-      "detail": "{'id': 71, 'name': '黑盒面板A-1798035414-renamed', 'position': 10, 'columns': [{'id': 70, 'name': '分栏改名-1798035414', 'position': 0, 'links': [{'id': 349, 'name': 'd"
+      "detail": "{'id': 93, 'name': '黑盒面板A-1798043956-renamed', 'position': 13, 'columns': [{'id': 94, 'name': '分栏改名-1798043956', 'position': 0, 'links': [{'id': 388, 'name': 'd"
     },
     {
       "name": "DELETE /api/links/:id 删除链接",

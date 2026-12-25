@@ -137,3 +137,19 @@ fn reorder_direction_validation() {
     assert!(is_valid_direction("down"));
     assert!(!is_valid_direction("sideways"));
 }
+
+#[test]
+fn move_id_to_index_rules() {
+    use nav_backend::routes::move_id_to_index;
+
+    // 同列表内前移 / 后移 / 原位不动
+    assert_eq!(move_id_to_index(&[1, 2, 3, 4], 3, 0), vec![3, 1, 2, 4]);
+    assert_eq!(move_id_to_index(&[1, 2, 3, 4], 1, 2), vec![2, 3, 1, 4]);
+    assert_eq!(move_id_to_index(&[1, 2, 3, 4], 2, 1), vec![1, 2, 3, 4]);
+    // 跨容器插入（ids 不含 id）
+    assert_eq!(move_id_to_index(&[10, 11], 99, 0), vec![99, 10, 11]);
+    assert_eq!(move_id_to_index(&[10, 11], 99, 1), vec![10, 99, 11]);
+    // 越界夹取到末尾 / 空列表
+    assert_eq!(move_id_to_index(&[10, 11], 99, 99), vec![10, 11, 99]);
+    assert_eq!(move_id_to_index(&[], 99, 3), vec![99]);
+}

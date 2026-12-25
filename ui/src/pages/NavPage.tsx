@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import type { DragEvent } from 'react';
 import { BoardTabs } from '../components/BoardTabs';
 import { ColumnCard } from '../components/ColumnCard';
 import { EmptyState } from '../components/EmptyState';
@@ -16,13 +17,24 @@ import {
   computeGridLayout,
   estimateGridWidth,
 } from '../layout';
+import { DND_COLUMN, adjustIndexAfterRemoval, computeInsertIndex } from '../drag';
 import { filterBoardsByQuery } from '../utils';
 
+function readCardRects(container: HTMLElement) {
+  return Array.from(container.querySelectorAll<HTMLElement>(':scope > .card')).map((el, i) => ({
+    id: Number(el.dataset.columnId),
+    domIndex: i,
+    rect: el.getBoundingClientRect(),
+  }));
+}
+
 export function NavPage() {
-  const { boards, activeBoardId, editMode, searchQuery, loading, loadBoards, openModal } = useNav();
+  const { boards, activeBoardId, editMode, searchQuery, loading, loadBoards, openModal, moveColumn, showToast } = useNav();
   const gridRef = useRef<HTMLDivElement>(null);
   const [viewport, setViewport] = useState({ width: window.innerWidth, height: window.innerHeight });
   const [measuredGridWidth, setMeasuredGridWidth] = useState(0);
+  const [columnDropIndex, setColumnDropIndex] = useState<number | null>(null);
+  const canDrag = editMode && !searchQuery.trim();
 
   useEffect(() => {
     void loadBoards();
@@ -53,13 +65,47 @@ export function NavPage() {
     CHROME_HEIGHT + (editMode ? EDIT_NOTE_HEIGHT : 0),
   );
 
+  const gridDragOver = (event: DragEvent<HTMLDivElement>) => {
+    if (!canDrag || !event.dataTransfer.types.includes(DND_COLUMN)) return;
+    event.preventDefault();
+    event.dataTransfer.dropEffect = 'move';
+    const items = readCardRects(event.currentTarget);
+    setColumnDropIndex(computeInsertIndex(
+      items.map(({ id, rect }) => ({ id, rect })),
+      { x: event.clientX, y: event.clientY },
+      true,
+    ));
+  };
+
+  const gridDrop = (event: DragEvent<HTMLDivElement>) => {
+    if (!canDrag || !event.dataTransfer.types.includes(DND_COLUMN)) return;
+    event.preventDefault();
+    const columnId = Number(event.dataTransfer.getData(DND_COLUMN));
+    const sourceBoardId = Number(event.dataTransfer.getData('application/x-navhub-source-board'));
+    if (!columnId || !active) { setColumnDropIndex(null); return; }
+
+    const items = readCardRects(event.currentTarget);
+    const insertBefore = computeInsertIndex(
+      items.map(({ id, rect }) => ({ id, rect })),
+      { x: event.clientX, y: event.clientY },
+      true,
+    );
+    const same = sourceBoardId === active.id;
+    const draggedIndex = same ? items.findIndex((it) => it.id === columnId) : -1;
+    const targetIndex = adjustIndexAfterRemoval(insertBefore, draggedIndex, same);
+    setColumnDropIndex(null);
+    if (same && targetIndex === draggedIndex) return;
+
+    void moveColumn(columnId, active.id, targetIndex).catch(() => showToast('操作失败', 'error'));
+  };
+
   return (
     <div className={`app ${editMode ? 'edit-mode' : ''}`}>
       <Header />
       <BoardTabs />
       <div className="main">
         <div className="edit-note">
-          ✏️ 编辑态：所有管理入口已显示。改动即时生效，点「完成编辑」回到干净视图。
+          ✏️ 编辑态：所有管理入口已显示。拖动 chip 或分栏标题可调整位置，支持跨面板拖动；点「完成编辑」回到干净视图。
         </div>
 
         {boards.length === 0 ? (
@@ -76,8 +122,17 @@ export function NavPage() {
             </div>
             <div
               ref={gridRef}
-              className={`grid${layout.overflow ? ' grid-overflow' : ''}`}
+              className={[
+                'grid',
+                layout.overflow ? 'grid-overflow' : '',
+                columnDropIndex === sortedColumns.length ? 'drop-end' : '',
+              ].filter(Boolean).join(' ')}
               style={{ '--grid-cols': layout.gridTemplateColumns } as React.CSSProperties}
+              onDragOver={gridDragOver}
+              onDragLeave={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget as Node)) setColumnDropIndex(null);
+              }}
+              onDrop={gridDrop}
             >
               {sortedColumns.length === 0 ? (
                 <EmptyState variant="no-columns" />
@@ -90,6 +145,8 @@ export function NavPage() {
                     index={index}
                     total={sortedColumns.length}
                     innerCols={layout.columns[index]?.innerCols ?? 1}
+                    dropBefore={columnDropIndex === index}
+                    dropAfter={columnDropIndex === sortedColumns.length && index === sortedColumns.length - 1}
                   />
                 ))
               )}

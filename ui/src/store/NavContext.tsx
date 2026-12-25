@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { api } from '../api/endpoints';
 import type { Board, ModalState, ToastState } from '../types';
 import { reorderItems } from '../utils';
+import { applyColumnMove, applyLinkMove } from '../drag';
 
 interface NavContextValue {
   boards: Board[];
@@ -32,6 +33,8 @@ interface NavContextValue {
   updateLink: (id: number, name: string, url: string) => Promise<void>;
   deleteLink: (id: number) => Promise<void>;
   reorderLink: (id: number, direction: 'up' | 'down') => Promise<void>;
+  moveLink: (id: number, targetColumnId: number, targetIndex: number) => Promise<void>;
+  moveColumn: (id: number, targetBoardId: number, targetIndex: number) => Promise<void>;
 }
 
 const NavContext = createContext<NavContextValue | null>(null);
@@ -337,6 +340,20 @@ export function NavProvider({ children }: { children: ReactNode }) {
             })),
           })),
         () => api.reorderLink(id, direction),
+      );
+    },
+
+    moveLink: async (id, targetColumnId, targetIndex) => {
+      await optimistic(
+        (current) => applyLinkMove(current, id, targetColumnId, targetIndex),
+        () => api.moveLink(id, targetColumnId, targetIndex),
+      );
+    },
+
+    moveColumn: async (id, targetBoardId, targetIndex) => {
+      await optimistic(
+        (current) => applyColumnMove(current, id, targetBoardId, targetIndex),
+        () => api.moveColumn(id, targetBoardId, targetIndex),
       );
     },
   }), [boards, activeBoardId, editMode, searchQuery, modal, toast, loading, loadBoards, normalizeActive, showToast, optimistic, applyBoards, updateColumns, updateLinks, switchBoard]);

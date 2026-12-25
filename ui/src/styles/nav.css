@@ -31,7 +31,7 @@
 /* 高度驱动自适应：--grid-cols 由 JS 按视口高度算出的列数与权重注入 */
 .grid { display: grid; grid-template-columns: var(--grid-cols, 1fr); gap: 20px; align-items: start; }
 .grid-overflow { overflow-x: auto; padding-bottom: 8px; }
-.card { width: 100%; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); border-top: 4px solid var(--accent); overflow: hidden; transition: .18s; }
+.card { position: relative; width: 100%; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); border-top: 4px solid var(--accent); overflow: hidden; transition: .18s; }
 .card:hover { box-shadow: 0 10px 20px -6px rgba(15,23,42,.12); transform: translateY(-2px); }
 .card-head { display: flex; align-items: center; gap: 10px; padding: 18px 18px 10px; }
 .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); flex: none; }
@@ -50,6 +50,28 @@ a.chip:hover { background: var(--accent); color: #fff; }
 .add-link:hover { border-color: var(--primary); color: var(--primary); background: #F8FAFF; }
 .add-board { grid-column: 1 / -1; border: 1.5px dashed #CBD5E1; border-radius: var(--radius); min-height: 120px; display: none; align-items: center; justify-content: center; gap: 8px; color: var(--text-3); font-size: 14px; cursor: pointer; background: rgba(255,255,255,.5); }
 .add-board:hover { border-color: var(--primary); color: var(--primary); background: #F8FAFF; }
+
+/* ===== 拖拽（仅编辑态） ===== */
+.chip-draggable, .card-head-draggable { cursor: grab; }
+.chip-draggable:active, .card-head-draggable:active { cursor: grabbing; }
+.chip-grip { flex: none; font-size: 11px; line-height: 1; letter-spacing: -2px; color: var(--text-3); opacity: .7; user-select: none; margin-right: -2px; }
+.card-grip { flex: none; font-size: 14px; line-height: 1; color: var(--text-3); cursor: grab; user-select: none; }
+.dragging { opacity: .45; }
+.chip.drop-before::before, .chip.drop-after::after {
+  content: ''; position: absolute; left: 0; right: 0; height: 2px; background: var(--primary); z-index: 3; pointer-events: none;
+}
+.chip.drop-before::before { top: 0; }
+.chip.drop-after::after { bottom: 0; }
+.card.drop-before::before, .card.drop-after::after {
+  content: ''; position: absolute; top: 0; bottom: 0; width: 3px; background: var(--primary); z-index: 3; pointer-events: none;
+}
+.card.drop-before::before { left: 0; }
+.card.drop-after::after { right: 0; }
+.links.drop-end { box-shadow: inset 0 -2px 0 var(--primary); }
+.grid.drop-end .add-board { border-color: var(--primary); color: var(--primary); background: #EFF6FF; }
+.links.links-empty { min-height: 60px; position: relative; }
+.links-empty-hint { grid-column: 1 / -1; display: grid; place-items: center; font-size: 12px; color: var(--text-3); border: 1px dashed #D8DEE7; border-radius: 8px; min-height: 44px; }
+.tab.drop-hover { background: #EFF6FF; color: var(--primary); border-radius: 6px 6px 0 0; }
 
 /* 编辑态 */
 .chip-edit:hover { background: var(--accent-soft); color: inherit; }

@@ -65,4 +65,16 @@ export const api = {
 
   reorderLink: (id: number, direction: 'up' | 'down') =>
     request<null>(`/links/${id}/reorder`, { method: 'POST', body: { direction } }),
+
+  moveLink: (id: number, targetColumnId: number, targetIndex: number) =>
+    request<null>(`/links/${id}/move`, {
+      method: 'POST',
+      body: { target_column_id: targetColumnId, target_index: targetIndex },
+    }),
+
+  moveColumn: (id: number, targetBoardId: number, targetIndex: number) =>
+    request<null>(`/columns/${id}/move`, {
+      method: 'POST',
+      body: { target_board_id: targetBoardId, target_index: targetIndex },
+    }),
 };

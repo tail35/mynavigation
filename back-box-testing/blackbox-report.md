@@ -1,6 +1,6 @@
 # SaaS 个人导航 · 黑盒测试报告
 
-- 执行时间：2026-12-23 22:16:54 → 2026-12-23 22:17:08
+- 执行时间：2026-12-24 00:39:16 → 2026-12-24 00:39:28
 - 测试目标：http://127.0.0.1:18080
 - 测试账号与密码从 secrets.env 读取；报告中已脱敏（绕过验证码，仅验证密码）
 - 结果：**56 通过 / 0 失败 / 共 56 项**
@@ -13,7 +13,7 @@
 | 4 | 密码错误返回 40003（邮箱账号） | PASS | HTTP 400, code=40003, message=密码错误 |
 | 5 | 手机号测试账号免验证码注册/登录成功 | PASS |  |
 | 6 | 邮箱测试账号免验证码注册/登录成功 | PASS |  |
-| 7 | 手机号免密码登录成功（空密码） | PASS | {'code': 0, 'message': 'ok', 'data': {'token': 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOjEsImV4cCI6MTc5ODY0MDIxNSw |
+| 7 | 手机号免密码登录成功（空密码） | PASS | {'code': 0, 'message': 'ok', 'data': {'token': 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOjEsImV4cCI6MTc5ODY0ODc1Nyw |
 | 8 | 邮箱空密码登录仍被拒绝 | PASS | HTTP 400, code=40003, message=密码错误 |
 | 9 | GET /api/auth/me 返回当前用户 | PASS | {'code': 0, 'message': 'ok', 'data': {'user': {'id': 1, 'email': None, 'phone': '<TEST_PHONE>'}}} |
 | 10 | 邮箱注册不带手机号成功（手机号选填） | PASS | HTTP 200, code=0, message=ok |
@@ -23,13 +23,13 @@
 | 14 | 邮箱重复注册返回 40004 | PASS | HTTP 409, code=40004, message=账号已注册 |
 | 15 | 手机号重复注册返回 40004 | PASS | HTTP 409, code=40004, message=账号已注册 |
 | 16 | 发码接口拒绝手机号目标返回 40008 | PASS | HTTP 400, code=40008, message=邮箱格式错误 |
-| 17 | POST /api/boards 创建面板 | PASS | {'code': 0, 'message': 'ok', 'data': {'board': {'id': 71, 'name': '黑盒面板A-1798035414', 'position': 11}}} |
+| 17 | POST /api/boards 创建面板 | PASS | {'code': 0, 'message': 'ok', 'data': {'board': {'id': 93, 'name': '黑盒面板A-1798043956', 'position': 14}}} |
 | 18 | POST /api/boards 创建第二个面板 | PASS |  |
 | 19 | GET /api/boards 一次拉全且含新面板 | PASS | 共 8 个面板 |
 | 20 | 未设置最后面板时 active_board_id 为 null | PASS | None |
 | 21 | PUT /api/boards/active 设置最后面板 | PASS | HTTP 200, code=0, message=ok |
-| 22 | GET /api/boards 返回服务端记住的面板 | PASS | active=74, expect=74 |
-| 23 | 换设备重新登录后恢复到记住的面板 | PASS | active=74 |
+| 22 | GET /api/boards 返回服务端记住的面板 | PASS | active=96, expect=96 |
+| 23 | 换设备重新登录后恢复到记住的面板 | PASS | active=96 |
 | 24 | 设置他人面板为 active 返回 40300 | PASS | HTTP 403, code=40300, message=无权访问该资源 |
 | 25 | 删除当前 active 面板 | PASS | HTTP 200, code=0, message=ok |
 | 26 | 删除 active 面板后引用被清空 | PASS | active=None |
@@ -49,7 +49,7 @@
 | 40 | 用户 B 改用户 A 链接返回 40300 | PASS | HTTP 403, code=40300, message=无权访问该资源 |
 | 41 | 排序：首链接上移不报错 | PASS | HTTP 200, code=0, message=ok |
 | 42 | 排序：末链接下移不报错 | PASS | HTTP 200, code=0, message=ok |
-| 43 | 嵌套结构：面板 > 分栏 > 链接 一次返回 | PASS | {'id': 71, 'name': '黑盒面板A-1798035414-renamed', 'position': 10, 'columns': [{'id': 70, 'name': '分栏改名-1798035414', 'position': 0, 'links': [{'id': 349, 'name': 'd |
+| 43 | 嵌套结构：面板 > 分栏 > 链接 一次返回 | PASS | {'id': 93, 'name': '黑盒面板A-1798043956-renamed', 'position': 13, 'columns': [{'id': 94, 'name': '分栏改名-1798043956', 'position': 0, 'links': [{'id': 388, 'name': 'd |
 | 44 | DELETE /api/links/:id 删除链接 | PASS | HTTP 200, code=0, message=ok |
 | 45 | DELETE /api/columns/:id 删除分栏 | PASS | HTTP 200, code=0, message=ok |
 | 46 | DELETE /api/boards/:id 删除面板 | PASS | HTTP 200, code=0, message=ok |

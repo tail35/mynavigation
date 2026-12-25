@@ -44,7 +44,7 @@ describe('LinkItem', () => {
   const link = { id: 1, name: 'deepseek', url: 'https://chat.deepseek.com', position: 0 };
 
   it('renders a compact chip link in browse mode with no edit buttons', () => {
-    render(<NavProvider><LinkItem link={link} columnId={11} index={0} total={1} /></NavProvider>);
+    render(<NavProvider><LinkItem link={link} columnId={11} boardId={1} index={0} total={1} /></NavProvider>);
     const anchor = screen.getByRole('link');
     expect(anchor.className).toContain('chip');
     expect(anchor.getAttribute('href')).toBe('https://chat.deepseek.com');
